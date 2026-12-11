@@ -104,7 +104,9 @@ body{overflow-x:clip}
 
 .hero-heading{display:flex;align-items:center;gap:28px;margin-bottom:28px}
 .hero-heading h1{font-size:clamp(40px,11.5vw,160px);white-space:nowrap;margin:0;text-indent:-.045em;line-height:.95}
-.coffee-drawing{display:block;width:190px;height:auto;flex:none;overflow:visible}
+.coffee-drawing{position:relative;width:237.5px;max-width:100%;aspect-ratio:300/260;overflow:hidden;flex:none;mix-blend-mode:multiply}
+/* Center the drawing inside the frame and crop the blank edges of the PNG. */
+.coffee-drawing img{position:absolute;top:50%;left:50%;width:160%;height:auto;transform:translate(-47.5%,-48.3%)}
 .table-pencil{fill:none;stroke:#686868;stroke-width:1.05;stroke-linecap:round;stroke-linejoin:round}
 .hero-bottom{flex-wrap:wrap;gap:30px;width:100%}
 .hero-bottom .handwriting-scene{position:relative;flex:0 0 100%;width:100%;min-width:0;padding:0;margin:0}
@@ -143,7 +145,7 @@ body{overflow-x:clip}
 .writing-section{background:#baa488}
 .about-section{border-top:0}
 html{overflow-x:clip}
-@media(max-width:750px){.hero-heading{gap:8px}.hero-heading h1{font-size:clamp(34px,11.5vw,85px)}.coffee-drawing{width:clamp(65px,22vw,125px)}.hero-bottom > .text-link{margin-top:24px}}
+@media(max-width:750px){.hero-heading{gap:8px}.hero-heading h1{font-size:clamp(34px,11.5vw,85px)}.coffee-drawing{width:clamp(81.25px,27.5vw,156.25px)}.hero-bottom > .text-link{margin-top:24px}}
 
 /* Paint the header itself so its background has straight, full-width edges. */
 .site-header{display:block;background:#baa488;border-bottom:0}
@@ -250,7 +252,6 @@ html{overflow-x:clip}
 .eyebrow{color:#262621}
 .about-copy{color:#23231e}
 
-.coffee-steam{opacity:.7}
 .site-footer{color:#35352d}
 .site-header{background:#a98f70}
 
@@ -280,9 +281,9 @@ html{overflow-x:clip}
 
 .wordmark{font-size:43.2px;color:#181a15}
 .hero-heading{justify-content:center}
-.coffee-drawing{width:285px}
+.coffee-drawing{width:356.25px}
 .table-pencil{stroke:#2c2c2c}
-@media(max-width:750px){.wordmark{font-size:34.2px}.coffee-drawing{width:clamp(97.5px,33vw,187.5px)}}
+@media(max-width:750px){.wordmark{font-size:34.2px}.coffee-drawing{width:clamp(121.875px,41.25vw,234.375px)}}
 .traced-handwriting,.hero-bottom .handwritten{color:#151113}
 
 .traced-handwriting,.hero-bottom .handwritten{color:#0f0c0d}
@@ -330,7 +331,7 @@ body{position:relative}
   .header-inner{row-gap:10px}
   .site-header nav{width:100%;justify-content:space-between;gap:16px}
   .hero{padding-top:38px}
-  .coffee-drawing{width:min(285px,80vw)}
+  .coffee-drawing{width:min(356.25px,100vw)}
   .writing-card{padding:28px 24px;min-height:350px}
 }
 

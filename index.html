@@ -40,74 +40,9 @@
   <main id="main">
     <section id="home" class="hero shell">
       <div class="hero-heading">
-        <svg class="coffee-drawing" viewBox="0 0 300 260" role="img" aria-label="A lightly shaded pencil sketch of a small round table with a coffee cup">
-            <defs>
-              <clipPath id="rear-leg-below-table">
-                <rect x="135" y="161" width="30" height="75"/>
-              </clipPath>
-              <mask id="table-under-cup" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="260">
-                <rect width="300" height="260" fill="white"/>
-                <g fill="black" stroke="black" stroke-width="1.5" transform="translate(205 120) scale(.88) translate(-185 -120)">
-                  <path d="M 160 77 L 164 109 Q 184 126 205 110 L 211 77 Z"/>
-                  <ellipse cx="185.5" cy="77" rx="25.5" ry="8"/>
-                  <path d="M 208 83 C 249 71 251 118 208 113 Z"/>
-                </g>
-              </mask>
-              <mask id="coaster-under-papers" maskUnits="userSpaceOnUse" x="0" y="0" width="300" height="260">
-                <rect width="300" height="260" fill="white"/>
-                <g fill="black" stroke="black" stroke-width="1">
-                  <path d="M 77 116 L 126 104 L 164 121 L 113 135 Z"/>
-                  <path d="M 74 113 L 125 101 L 163 118 L 111 132 Z"/>
-                  <path d="M 77 109 L 127 98 L 162 114 L 111 128 Z"/>
-                </g>
-              </mask>
-              <pattern id="pencil-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><path d="M 0 0 V 5" stroke="#686868" stroke-width=".6" opacity=".25"/></pattern>
-              <filter id="pencil-grain" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="2" seed="8" result="grain"/><feDisplacementMap in="SourceGraphic" in2="grain" scale=".65"/></filter>
-            </defs>
-            <g class="table-pencil" filter="url(#pencil-grain)">
-              <g mask="url(#table-under-cup)">
-              <ellipse cx="147" cy="242" rx="100" ry="7" fill="url(#pencil-hatch)" stroke="none" opacity=".5"/>
-              <g class="table-base">
-                <!-- Rear leg is shorter in projection and hidden by the tabletop. -->
-                <g clip-path="url(#rear-leg-below-table)">
-                  <path d="M 144 111 L 146 213 L 153 213 L 156 111 Z" fill="#d1c1a9"/>
-                  <path d="M 151 112 L 150 213 L 153 213 L 156 111 Z" fill="url(#pencil-hatch)" stroke-width=".5"/>
-                </g>
-              </g>
-              <path d="M 35 126 L 36 133 C 45 169 262 169 272 132 L 273 126" fill="url(#pencil-hatch)"/>
-              <ellipse cx="154" cy="126" rx="119" ry="29" fill="#d1c1a9"/>
-              <ellipse cx="154" cy="127" rx="116" ry="27" stroke-width=".5" opacity=".5"/>
-              <path d="M 49 133 Q 149 157 260 131 M 59 137 Q 155 156 247 138" opacity=".22"/>
-              <g class="front-table-legs">
-                <path d="M 77 154 L 68 238 L 76 239 L 90 157" fill="#d1c1a9"/>
-                <path d="M 85 156 L 73 239 L 76 239 L 90 157" fill="url(#pencil-hatch)" stroke-width=".55"/>
-                <path d="M 212 157 L 226 239 L 234 238 L 225 154" fill="#d1c1a9"/>
-                <path d="M 220 156 L 231 238 L 234 238 L 225 154" fill="url(#pencil-hatch)" stroke-width=".55"/>
-              </g>
-              <ellipse cx="205" cy="123" rx="33" ry="8" fill="url(#pencil-hatch)" stroke-width=".7" mask="url(#coaster-under-papers)"/>
-              <g class="table-papers" stroke-width=".8">
-                <path d="M 77 116 L 126 104 L 164 121 L 113 135 Z" fill="#d1c1a9"/>
-                <path d="M 77 116 L 126 104 L 164 121 L 113 135 Z" fill="url(#pencil-hatch)" stroke="none"/>
-                <path d="M 74 113 L 125 101 L 163 118 L 111 132 Z" fill="#d1c1a9"/>
-                <path d="M 77 109 L 127 98 L 162 114 L 111 128 Z" fill="#d1c1a9"/>
-                <g fill="none" opacity=".65" stroke-width=".7">
-                  <path d="M 94 110.5 Q 97 108 101 109 T 108 107.5 T 115 106 T 124 104"/>
-                  <path d="M 102 114 Q 105 111.5 109 112.5 T 116 111 T 123 109.5 T 132 107.5"/>
-                  <path d="M 110 118 Q 113 115.5 117 116.5 T 124 115 T 131 113.5 T 138 112"/>
-                </g>
-              </g>
-              </g>
-              <g class="sketched-cup" transform="translate(205 120) scale(.88) translate(-185 -120)">
-                <path d="M 210 84 C 248 72 249 116 210 111 M 212 90 C 235 83 235 107 211 105" fill="none"/>
-                <path d="M 160 77 L 164 109 Q 184 126 205 110 L 211 77" fill="#d1c1a9"/>
-                <path d="M 160 77 L 164 109 Q 184 126 205 110 L 211 77" fill="url(#pencil-hatch)"/>
-                <ellipse cx="185.5" cy="77" rx="25.5" ry="8" fill="#d1c1a9"/>
-                <ellipse cx="185.5" cy="79" rx="22" ry="5" fill="url(#pencil-hatch)" stroke="none"/>
-                <path d="M 169 88 L 171 106 M 174 90 L 176 111 M 180 91 L 181 113" opacity=".2"/>
-              </g>
-              <g class="coffee-steam" opacity=".35" transform="translate(205 120) scale(.88) translate(-185 -120)"><path d="M 178 62 C 165 49 190 43 178 28 M 194 61 C 182 47 204 40 195 25"/></g>
-            </g>
-          </svg>
+        <div class="coffee-drawing">
+          <img src="assets/front-page-pic.png" width="1890" height="1890" alt="Line drawing of a coffee table with two mugs and a notebook">
+        </div>
       </div>
       <div class="hero-bottom">
         <div class="handwriting-scene">
