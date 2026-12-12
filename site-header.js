@@ -3,6 +3,12 @@ const mobileNavigation = document.querySelector('#site-nav');
 const menuHeader = menuButton.closest('.site-header');
 const compactHeader = matchMedia('(max-width: 750px)');
 
+function updateHeaderHeight() {
+  document.documentElement.style.setProperty('--site-header-height', `${menuHeader.getBoundingClientRect().height}px`);
+}
+updateHeaderHeight();
+new ResizeObserver(updateHeaderHeight).observe(menuHeader);
+
 function setMenuOpen(open) {
   menuButton.setAttribute('aria-expanded', String(open));
   menuButton.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
