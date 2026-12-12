@@ -88,6 +88,9 @@
 }
 
 @media (min-width: 751px) {
+  .reading-original:hover,
+  .reading-pagination a[href]:hover,
+  .reading-photo-frame button:enabled:hover { border-color: var(--reading-accent); }
   #reading-entry { max-width: 945px; margin-inline: auto; }
   .reading-heading { max-width: 600px; margin-inline: auto; border: 0; padding-bottom: 0; }
   .reading-heading h1 { font-size: clamp(40px, 4vw, 48px); text-wrap: balance; }
