@@ -404,6 +404,8 @@ body{position:relative}
   .site-header .site-nav a + a{border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
 }
 .site-header{position:sticky;top:0;z-index:20}
+html, body *{caret-color:transparent}
+#contact-form :is(input,textarea),#poem-search{caret-color:auto}
 @media(min-width:751px){
   html{scroll-padding-top:var(--site-header-height,90px)}
 }

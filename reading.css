@@ -56,6 +56,10 @@
 
 .reading-pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--reading-line); font-variant-numeric: tabular-nums; }
 .reading-pagination a { display: grid; place-items: center; width: 44px; height: 44px; color: inherit; font: 28px/1 'DM Sans', sans-serif; border: 2px solid var(--reading-line); border-radius: 8px; }
+.reading-pagination a, .reading-back, .reading-photo-frame button {
+  -webkit-user-select: none;
+  user-select: none;
+}
 .reading-pagination a[href]:hover { background: var(--reading-surface); }
 .reading-pagination a[aria-disabled] { cursor: default; }
 
