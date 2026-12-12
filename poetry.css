@@ -87,10 +87,10 @@
 .poem-row-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; color: #432312; }
 .poem-row-meta time { margin-inline-start: auto; text-align: right; }
 .poem-title { overflow-wrap: anywhere; font-size: clamp(20px, 2.6vw, 29px); line-height: 1.16; }
+.poem-row-end { grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; align-self: start; gap: 8px; }
+.poem-row-chevron { width: 7px; height: 7px; border: solid currentColor; border-width: 0 1px 1px 0; transform: translateY(-2px) rotate(45deg); }
+.poem-row[aria-expanded=true] .poem-row-chevron { transform: translateY(2px) rotate(225deg); }
 .poem-status {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: start;
   border-radius: 8px;
   padding: 5px 8px;
   background: #dce8cc;
@@ -135,7 +135,7 @@
   #poem-sort-control .poetry-select { --select-padding: 8px; }
   .poetry-layout { grid-template-columns: minmax(0, 1fr); }
   #poem-detail { margin: var(--poem-panel-gap) 0 16px; }
-  .poetry-page .poem-row:focus-visible { outline-width: 1px; outline-offset: -3px; }
+  .poetry-page .poem-row:focus-visible { outline: 1px solid var(--forest); outline-offset: -1px; }
   .poem-row[aria-expanded=true]::after { inset-inline-start: 50%; top: 100%; width: 1px; height: calc(var(--poem-panel-gap) + 2px); }
 }
 
