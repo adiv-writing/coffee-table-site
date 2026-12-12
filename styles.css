@@ -383,7 +383,7 @@ body{position:relative}
   .mobile-menu-toggle{
     position:absolute;inset-inline-end:12px;top:50%;transform:translateY(-50%);
     display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;
-    background:transparent;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent
+    background:transparent;color:inherit;cursor:pointer
   }
   .mobile-menu-toggle span{width:20px;height:2px;background:currentColor;box-shadow:0 -6px currentColor,0 6px currentColor}
   .mobile-menu-toggle:focus-visible{outline:2px solid var(--forest);outline-offset:-4px}
@@ -405,6 +405,7 @@ body{position:relative}
 }
 .site-header{position:sticky;top:0;z-index:20}
 html, body *{caret-color:transparent}
+html{-webkit-tap-highlight-color:rgba(84,46,25,.14)}
 #contact-form :is(input,textarea),#poem-search{caret-color:auto}
 @media(min-width:751px){
   html{scroll-padding-top:var(--site-header-height,90px)}
