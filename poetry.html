@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en" class="poetry-document">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Poetry | Coffee Table</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="poetry.css">
+  <script src="featured.js" defer></script>
+  <script src="site-header.js" defer></script>
+  <script src="poems.js" defer></script>
+  <script src="poems/fallen-angels/poem.js" defer></script>
+  <script src="poems/windmills/poem.js" defer></script>
+  <script src="poems/jars-of-nutella/poem.js" defer></script>
+  <script src="poems/well-meaning-advice/poem.js" defer></script>
+  <script src="poetry.js" defer></script>
+</head>
+<body class="poetry-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="index.html" aria-label="Coffee Table home">coffee<span class="mark-dot">&#183;</span>table</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-nav" aria-expanded="false"><span aria-hidden="true"></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="poetry.html" aria-current="page">Poetry</a>
+        <a href="poetry.html" data-featured>Featured</a>
+        <a class="mobile-nav-only" href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell poetry-library">
+    <h1>Welcome to the Library</h1>
+    <p class="poetry-intro">Published poems can be read here.</p>
+    <div class="poetry-filters" hidden>
+      <div class="poetry-filter-selects">
+        <label class="poetry-select"><span class="visually-hidden">Publication status</span>
+          <select id="poem-status"><option value="">All Poems</option><option>Published</option><option>Upcoming</option></select>
+        </label>
+        <label class="poetry-select"><span class="visually-hidden">Theme</span>
+          <select id="theme"><option value="">All Themes</option></select>
+        </label>
+        <label class="poetry-select"><span class="visually-hidden">Publication year</span>
+          <select id="publication-year"><option value="">All Years</option></select>
+        </label>
+      </div>
+      <label class="poetry-search"><span class="visually-hidden">Search poems by title or magazine</span><input id="poem-search" type="search" placeholder="Search poems by title or magazine"></label>
+      <button id="clear-poem-filters" type="button">Clear filters</button>
+    </div>
+    <div class="poetry-layout">
+      <div class="poetry-results-heading">
+        <p id="poem-count" role="status"></p>
+        <div id="poem-sort-control" hidden>
+          <label>Sort by
+            <span class="poetry-select"><select id="poem-sort"><option value="status" selected>Status</option><option value="date">Publication Date</option><option value="title">Title</option></select></span>
+          </label>
+          <button id="flip-poem-sort" type="button" data-direction="ascending" aria-label="Switch to descending sort">
+            <span aria-hidden="true">↑</span><span aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </div>
+      <section id="poem-results" aria-label="Poem results">
+        <ul id="poem-list"></ul>
+        <template id="poem-row-template">
+          <li>
+            <button class="poem-row" type="button" aria-controls="poem-detail" aria-expanded="false">
+              <span class="poem-title"></span>
+              <span class="poem-row-meta"><cite></cite><time></time></span>
+              <span class="poem-status"></span>
+            </button>
+          </li>
+        </template>
+        <noscript><p>Enable JavaScript to view the poetry library.</p></noscript>
+      </section>
+      <section id="poem-detail" aria-labelledby="poem-detail-title" tabindex="-1" hidden>
+        <button id="close-poem" type="button" aria-label="Close poem details">×</button>
+        <h2 id="poem-detail-title"></h2>
+        <p class="poem-publication">
+          <cite id="poem-journal"></cite>
+          <time id="poem-date"></time>
+        </p>
+        <ul id="poem-themes" aria-label="Themes" hidden></ul>
+        <div id="poem-note" class="poem-extra" hidden><h3>Author’s note</h3><p></p></div>
+        <div id="poem-text" class="poem-extra" hidden><h3>Poem</h3><p></p></div>
+        <a id="poem-read-more" class="button" hidden>Read More <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

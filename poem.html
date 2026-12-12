@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Read a poem | Coffee Table</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="reading.css">
+  <script src="featured.js" defer></script>
+  <script src="site-header.js" defer></script>
+  <script src="poems.js" defer></script>
+  <script src="reading.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="index.html" aria-label="Coffee Table home">coffee<span class="mark-dot">&#183;</span>table</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-nav" aria-expanded="false"><span aria-hidden="true"></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="poetry.html">Poetry</a>
+        <a href="poetry.html" data-featured>Featured</a>
+        <a class="mobile-nav-only" href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="shell reading-page">
+    <p id="reading-status" role="status"></p>
+    <noscript><p>Enable JavaScript to open the poem page.</p></noscript>
+    <article id="reading-entry" hidden>
+      <header class="reading-heading">
+        <h1 id="reading-title"></h1>
+        <div class="reading-publication">
+          <span class="reading-publication-item"><span>Coffee Table</span><span aria-hidden="true">|</span><time id="reading-date"></time></span>
+          <span class="reading-publication-item">
+            <span class="reading-magazine-divider" aria-hidden="true">|</span>
+            <cite id="reading-magazine"></cite>
+            <span id="reading-original-item" hidden>
+              <a id="reading-original" class="reading-original" target="_blank" rel="noopener" aria-describedby="reading-original-tooltip">
+                <cite id="reading-original-magazine"></cite><span aria-hidden="true">→</span>
+              </a>
+              <span id="reading-original-tooltip" role="tooltip">Read original publication</span>
+            </span>
+          </span>
+        </div>
+      </header>
+      <div id="reading-content" class="reading-content" hidden>
+        <p id="reading-text" hidden></p>
+        <img id="reading-artwork" class="reading-artwork" alt="" hidden>
+      </div>
+      <section id="reading-behind-scenes" class="reading-behind-scenes" aria-labelledby="reading-behind-title" hidden>
+        <h2 id="reading-behind-title">Inside the Ink</h2>
+        <div class="reading-behind-grid">
+          <div id="reading-gallery" hidden>
+            <figure>
+              <div class="reading-photo-frame">
+                <img id="reading-photo" alt="">
+                <button id="reading-prev" type="button" aria-label="Previous image" disabled>←</button>
+                <button id="reading-next" type="button" aria-label="Next image" disabled>→</button>
+              </div>
+              <figcaption id="reading-caption" hidden></figcaption>
+            </figure>
+            <p id="reading-count" aria-live="polite" hidden></p>
+          </div>
+          <div id="reading-context" hidden>
+            <div id="reading-overview"></div>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+</body>
+</html>

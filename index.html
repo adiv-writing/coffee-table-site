@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="home-document">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -23,16 +23,20 @@
     }
   </script>
   <link rel="stylesheet" href="styles.css" />
+  <script src="featured.js" defer></script>
+  <script src="site-header.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-    <a class="wordmark" href="#home" aria-label="Coffee Table home">coffee<span class="mark-dot">&#183;</span>table</a>
-    <a class="mobile-contact" href="#contact">Contact</a>
-    <nav aria-label="Main navigation">
-      <a href="#writing">Writing</a>
-      <a href="#about">About</a>
+    <a class="wordmark" href="#" aria-label="Coffee Table home">coffee<span class="mark-dot">&#183;</span>table</a>
+    <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-nav" aria-expanded="false"><span aria-hidden="true"></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+      <a href="#">Home</a>
+      <a href="poetry.html">Poetry</a>
+      <a href="poetry.html" data-featured>Featured</a>
+      <a class="mobile-nav-only" href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
     </div>
@@ -54,17 +58,17 @@
       <div class="shell">
       <div class="section-top"><p class="eyebrow">01 / The work</p></div>
       <div class="writing-grid">
-        <article class="writing-card">
-          <div class="card-top"><span>Poetry</span><span aria-hidden="true">↗</span></div>
+        <article class="writing-card poetry-card">
+          <div class="card-top"><span>Poetry</span></div>
           <h3>I've waited for this.<br/>For the world to hear me.</h3>
           <p>Selected poems will appear here after publication.</p>
-          <span class="card-status">Coming soon</span>
+          <div class="card-status"><a class="poetry-card-link" href="poetry.html">Enter the library <span aria-hidden="true">→</span></a></div>
         </article>
         <article class="writing-card card-dark">
-          <div class="card-top"><span>Fiction</span><span aria-hidden="true">↗</span></div>
+          <div class="card-top"><span>Fiction</span></div>
           <h3 class="fiction-title"><span class="fiction-title-row"><span>Chrysanthemum</span></span><span class="fiction-subtitle">A novel on loss and grief.</span></h3>
-          <p class="fiction-description"><span class="fiction-summary">Even when we're looking down, we can still find strength.</span></p>
-          <span class="card-status">In progress</span>
+          <p class="fiction-description"><span class="fiction-summary">Even when we're down, we can still find strength.</span></p>
+          <span class="card-status">IN PROGRESS</span>
         </article>
       </div>
       </div>
@@ -97,7 +101,7 @@
               <label for="contact-email">Email<input id="contact-email" name="email" type="email" autocomplete="email" required /></label>
             </div>
             <label for="contact-message">Message<textarea id="contact-message" name="message" rows="5" required></textarea></label>
-            <button class="button" type="submit">Get in touch <span aria-hidden="true">&#8599;</span></button>
+            <button class="button" type="submit">Get in touch <span aria-hidden="true">→</span></button>
             <p id="contact-result" class="contact-result" role="status" aria-live="polite" aria-atomic="true"></p>
           </form>
         </div>

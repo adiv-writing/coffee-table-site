@@ -1,4 +1,11 @@
 document.getElementById('year').textContent = new Date().getFullYear();
+const siteHeader = document.querySelector('.site-header');
+function updateHeaderHeight() {
+  document.documentElement.style.setProperty('--home-header-height', `${siteHeader.getBoundingClientRect().height}px`);
+}
+updateHeaderHeight();
+new ResizeObserver(updateHeaderHeight).observe(siteHeader);
+
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const writingScene = document.querySelector('.handwriting-scene');
 const font = window.handwritingFont;
