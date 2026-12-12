@@ -7,7 +7,7 @@ function showGallery(poem) {
   const gallery = document.querySelector('#reading-gallery');
   const photo = document.querySelector('#reading-photo');
   const caption = document.querySelector('#reading-caption');
-  const count = document.querySelector('#reading-count');
+  const dots = document.querySelector('#reading-dots');
   let index = 0;
 
   function showImage() {
@@ -16,15 +16,29 @@ function showGallery(poem) {
     photo.alt = image.alt;
     caption.textContent = image.caption ?? '';
     caption.hidden = !image.caption;
-    count.textContent = `${index + 1} of ${poem.images.length}`;
+    for (const [i, dot] of Array.from(dots.children).entries()) {
+      dot.setAttribute('aria-current', String(i === index));
+    }
   }
+
+  poem.images.forEach((image, i) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.disabled = poem.images.length === 1;
+    dot.setAttribute('aria-label', `Show photograph ${i + 1}: ${image.alt}`);
+    dot.addEventListener('click', () => {
+      index = i;
+      showImage();
+    });
+    dots.append(dot);
+  });
+  dots.hidden = false;
 
   if (poem.images.length > 1) {
     const previous = document.querySelector('#reading-prev');
     const next = document.querySelector('#reading-next');
     previous.disabled = false;
     next.disabled = false;
-    count.hidden = false;
     previous.addEventListener('click', () => {
       index = (index - 1 + poem.images.length) % poem.images.length;
       showImage();
@@ -103,20 +117,21 @@ async function showReadingPage(poem) {
   document.querySelector('#reading-entry').hidden = false;
 }
 
-function showUnavailable() {
-  readingStatus.textContent = 'This poem is unavailable. You can return to the library to browse other poems.';
+function linkPoem(selector, poem) {
+  if (!poem) return;
+  const link = document.querySelector(selector);
+  link.href = `poem.html?poem=${encodeURIComponent(poem.slug)}`;
+  link.removeAttribute('aria-disabled');
 }
 
-if (requestedPoem && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(requestedPoem)) {
-  const source = document.createElement('script');
-  source.src = `poems/${requestedPoem}/poem.js`;
-  source.addEventListener('load', () => {
-    const poem = poemCatalog.find(entry => entry.slug === requestedPoem);
-    if (poem?.status === 'Published') showReadingPage(poem);
-    else showUnavailable();
-  });
-  source.addEventListener('error', showUnavailable);
-  document.head.append(source);
+const published = poemCatalog.filter(poem => poem.status === 'Published')
+  .sort((a, b) => b.publicationDate.localeCompare(a.publicationDate));
+const position = published.findIndex(poem => poem.slug === requestedPoem);
+if (position >= 0) {
+  document.querySelector('#poem-position').textContent = `${position + 1}/${published.length}`;
+  linkPoem('#previous-poem', published[position - 1]);
+  linkPoem('#next-poem', published[position + 1]);
+  showReadingPage(published[position]);
 } else {
-  showUnavailable();
+  readingStatus.textContent = 'This poem is unavailable. You can return to the library to browse other poems.';
 }

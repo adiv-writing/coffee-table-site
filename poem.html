@@ -9,6 +9,10 @@
   <script src="featured.js" defer></script>
   <script src="site-header.js" defer></script>
   <script src="poems.js" defer></script>
+  <script src="poems/fallen-angels/poem.js" defer></script>
+  <script src="poems/windmills/poem.js" defer></script>
+  <script src="poems/jars-of-nutella/poem.js" defer></script>
+  <script src="poems/well-meaning-advice/poem.js" defer></script>
   <script src="reading.js" defer></script>
 </head>
 <body>
@@ -63,15 +67,20 @@
                 <button id="reading-prev" type="button" aria-label="Previous image" disabled>←</button>
                 <button id="reading-next" type="button" aria-label="Next image" disabled>→</button>
               </div>
+              <div id="reading-dots" role="group" aria-label="Choose a photograph" hidden></div>
               <figcaption id="reading-caption" hidden></figcaption>
             </figure>
-            <p id="reading-count" aria-live="polite" hidden></p>
           </div>
           <div id="reading-context" hidden>
             <div id="reading-overview"></div>
           </div>
         </div>
       </section>
+      <nav class="reading-pagination" aria-label="Poems by publication date">
+        <a id="previous-poem" aria-label="Previous poem" role="link" aria-disabled="true">‹</a>
+        <span id="poem-position"></span>
+        <a id="next-poem" aria-label="Next poem" role="link" aria-disabled="true">›</a>
+      </nav>
     </article>
   </main>
 </body>
