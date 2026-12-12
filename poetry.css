@@ -114,8 +114,7 @@
   box-shadow: 0 4px 16px #542e1910;
 }
 #poem-detail:focus { outline: none; }
-#poem-detail h2 { overflow-wrap: anywhere; margin: 0 24px 14px 0; font-size: clamp(28px, 4vw, 46px); line-height: 1.12; }
-#close-poem { position: absolute; top: 10px; right: 12px; padding: 5px 9px; background: var(--poetry-surface); color: inherit; border: 1px solid var(--poetry-control-line); border-radius: 8px; font-size: 24px; cursor: pointer; }
+#poem-detail h2 { overflow-wrap: anywhere; margin: 0 0 14px; font-size: clamp(28px, 4vw, 46px); line-height: 1.12; }
 .poem-publication { display: grid; gap: 4px; margin: 1em 0 0; }
 #poem-themes { display: flex; flex-wrap: wrap; gap: 10px 16px; margin-top: var(--poem-detail-gap); }
 #poem-themes li { block-size: 32px; max-inline-size: 100%; padding-inline: 10px; overflow: hidden; border-radius: 16px; background: #eae1cf; line-height: 32px; text-overflow: ellipsis; white-space: nowrap; }

@@ -21,7 +21,6 @@ const detailThemes = document.querySelector('#poem-themes');
 const detailNote = document.querySelector('#poem-note');
 const detailText = document.querySelector('#poem-text');
 const readMore = document.querySelector('#poem-read-more');
-const closeButton = document.querySelector('#close-poem');
 
 const rowTemplate = document.querySelector('#poem-row-template');
 
@@ -184,7 +183,6 @@ clearFilters.addEventListener('click', () => {
   search.value = '';
   updateList();
 });
-closeButton.addEventListener('click', () => closeDetail(true));
 detail.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeDetail(true);
 });

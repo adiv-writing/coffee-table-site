@@ -16,7 +16,7 @@ Each poem lives in its own directory under `poems/`. Edit its `poem.js` file to 
 | `publicationDate` | `"2027-02"` for a month or `"2027-02-14"` when the day is known |
 | `magazine` | The publication name, with its preferred capitalization |
 | `status` | `"Published"` or `"Upcoming"` |
-| `publicationUrl` | The original publication link shown on the poem’s Read More page |
+| `publicationUrl` | The original publication link shown on the poem’s reading page |
 | `tags` | A list such as `["Romance", "Nature"]` |
 | `authorNote` | A quoted note, or `""` to hide it |
 | `textFile` | Optional plain-text file in the poem’s folder, such as `"poem.txt"` |
@@ -34,7 +34,7 @@ Paste Fallen Angels’ behind-the-scenes text into `poems/fallen-angels/behind-t
 
 To add a poem, copy an existing poem directory, rename it, and edit its `poem.js`. Add a matching `<script src="poems/new-poem/poem.js" defer></script>` to `poetry.html` before `poetry.js`. Open `poetry.html` in a browser to preview.
 
-Published poems open a reading page when a visitor chooses Read More. The page uses the same poem file and shows the original publication link when available.
+Published poems open a reading page when a visitor chooses Read Poem. The page uses the same poem file and shows the original publication link when available.
 
 The Featured header link opens the published poem named in `featured.js`. To feature a different poem, change `featuredPoemSlug` to its folder name.
 
