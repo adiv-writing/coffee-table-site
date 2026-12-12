@@ -404,4 +404,8 @@ body{position:relative}
   .site-header .site-nav a + a{border-top:1px solid color-mix(in srgb,currentColor 30%,transparent)}
   .home-document{--home-header-height:65px;scroll-padding-top:var(--home-header-height)}
 }
+@media(min-width:751px){
+  .home-document{scroll-padding-top:var(--home-header-height,90px)}
+  .home-document .site-header{position:sticky;top:0;z-index:20}
+}
 .site-header .site-nav a:hover{text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)}
