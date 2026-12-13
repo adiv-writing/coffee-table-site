@@ -77,18 +77,22 @@ if (writingScene && font && characters.every(character => font[character])) {
   fitWriting();
   window.addEventListener('resize', fitWriting);
   writingScene.classList.add('has-tracing');
+  let nextStroke = 0;
+  let activeStroke;
   function finishWriting() {
     cancelAnimationFrame(frame);
     clearTimeout(completionTimer);
-    strokes.forEach(stroke => stroke.path.style.strokeDashoffset = 0);
+    if (activeStroke) activeStroke.path.style.strokeDashoffset = 0;
+    activeStroke = null;
+    svg.classList.remove('is-writing');
   }
   function write() {
     if (preference.matches) return;
-    strokes.forEach(stroke => stroke.path.style.strokeDashoffset = stroke.length);
+    // Rounded dash caps can leave dots on strokes the pen hasn't reached yet.
+    svg.classList.add('is-writing');
     let start;
     const duration = Math.max(4200, Math.min(8000, characters.length * 140)) / 1.2;
     completionTimer = setTimeout(finishWriting, duration + 700);
-    let index = 0;
     function draw(now) {
       if (start === undefined) {
         start = now + 200;
@@ -96,15 +100,18 @@ if (writingScene && font && characters.every(character => font[character])) {
         completionTimer = setTimeout(finishWriting, duration + 700);
       }
       const distance = Math.min(1, Math.max(0, now - start) / duration) * totalLength;
-      while (index < strokes.length && distance >= strokes[index].start + strokes[index].length) {
-        strokes[index++].path.style.strokeDashoffset = 0;
+      while (nextStroke < strokes.length && distance > strokes[nextStroke].start) {
+        if (activeStroke) activeStroke.path.style.strokeDashoffset = 0;
+        activeStroke = strokes[nextStroke++];
+        activeStroke.path.classList.add('started');
       }
-      if (index === strokes.length) {
-        clearTimeout(completionTimer);
+      if (distance >= totalLength) {
+        finishWriting();
         return;
       }
-      const stroke = strokes[index];
-      stroke.path.style.strokeDashoffset = stroke.length - Math.max(0, distance - stroke.start);
+      if (activeStroke) {
+        activeStroke.path.style.strokeDashoffset = activeStroke.length - (distance - activeStroke.start);
+      }
       frame = requestAnimationFrame(draw);
     }
     frame = requestAnimationFrame(draw);

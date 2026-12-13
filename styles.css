@@ -128,6 +128,7 @@ body{overflow-x:clip}
 }
 .traced-handwriting{display:block;width:100%;height:auto;overflow:visible;color:#403238}
 .letter-trace{fill:none;stroke:currentColor;stroke-width:2.16;stroke-linecap:round;stroke-linejoin:round}
+.is-writing .letter-trace:not(.started){visibility:hidden}
 
 @font-face {
   font-family: 'Allura';
