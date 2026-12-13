@@ -4,23 +4,78 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Poetry | Coffee Table</title>
-  <script>
-    document.documentElement.classList.add('js-loading');
-    window.loadingDeadline = setTimeout(() => document.documentElement.classList.remove('js-loading'), 5000);
-  </script>
-  <script src="page-load.js" defer></script>
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="poetry.css">
-  <script src="featured.js" defer></script>
-  <script src="site-header.js" defer></script>
-  <script src="poems.js" defer></script>
-  <script src="poems/fallen-angels/poem.js" defer></script>
-  <script src="poems/windmills/poem.js" defer></script>
-  <script src="poems/jars-of-nutella/poem.js" defer></script>
-  <script src="poems/well-meaning-advice/poem.js" defer></script>
-  <script src="poetry.js" defer></script>
+  <style>
+    .js-loading { background: #d1c1a9; }
+    .js-loading body { visibility: hidden; }
+    #page-loader { display: none; }
+    .js-loading #page-loader {
+      display: grid; visibility: visible; position: fixed; inset: 0; z-index: 100;
+      place-content: center; justify-items: center; background: #d1c1a9; color: #542e19;
+      font: 16px Georgia, serif; text-align: center;
+    }
+    #page-loader::before {
+      content: ""; width: 26px; height: 26px; border: 3px solid #542e1933;
+      border-top-color: currentColor; border-radius: 50%;
+      animation: spin .9s linear infinite, appear .15s .25s backwards;
+    }
+    #page-loader button { padding: 8px 18px; font: inherit; color: inherit; background: transparent; border: 1px solid; border-radius: 8px; cursor: pointer; }
+    @keyframes spin { to { transform: rotate(1turn); } }
+    @keyframes appear { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      #page-loader::before { content: "Loading…"; animation: none; border: 0; width: auto; }
+    }
+  </style>
+  <noscript>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="poetry.css">
+  </noscript>
+  <template id="page-assets">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="poetry.css">
+    <script src="featured.js" defer></script>
+    <script src="site-header.js" defer></script>
+    <script src="poems.js" defer></script>
+    <script src="poems/fallen-angels/poem.js" defer></script>
+    <script src="poems/windmills/poem.js" defer></script>
+    <script src="poems/jars-of-nutella/poem.js" defer></script>
+    <script src="poems/well-meaning-advice/poem.js" defer></script>
+    <script src="poetry.js" data-entry></script>
+  </template>
 </head>
 <body class="poetry-page">
+  <div id="page-loader" aria-label="Loading">
+    <div hidden><p role="status">Still loading…</p><button type="button">Retry</button></div>
+  </div>
+  <script>
+    // The loader must be able to recover even when its own script fails.
+    (() => {
+      document.documentElement.classList.add('js-loading');
+      const loader = document.getElementById('page-loader');
+      loader.messageTimer = setTimeout(() => { loader.firstElementChild.hidden = false; }, 10000);
+      let timer, attempt = 0;
+      function boot() {
+        clearTimeout(timer);
+        if (window.retryResource) return;
+        const script = document.createElement('script');
+        script.src = 'page-load.js?v=2' + (attempt ? '&retry=' + Date.now() : '');
+        timer = setTimeout(boot, 20000);
+        script.onload = () => {
+          clearTimeout(timer);
+          window.removeEventListener('online', boot);
+        };
+        script.onerror = () => {
+          if (window.retryResource) return;
+          clearTimeout(timer);
+          script.remove();
+          timer = setTimeout(boot, Math.min(15000, 1000 * 2 ** attempt++));
+        };
+        document.head.append(script);
+      }
+      loader.querySelector('button').onclick = boot;
+      window.addEventListener('online', boot);
+      boot();
+    })();
+  </script>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">

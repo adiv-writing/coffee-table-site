@@ -35,6 +35,14 @@
 .reading-behind-scenes { padding: clamp(20px, 4vw, 42px); border: 1px solid var(--reading-line); border-radius: 12px; background: var(--reading-surface); }
 .reading-content[hidden] + .reading-behind-scenes { margin-top: 24px; }
 .reading-behind-scenes h2 { margin: 0 0 18px; font-size: clamp(26px, 5vw, 42px); font-style: italic; font-weight: 500; }
+#ink-loader { display: grid; justify-items: center; gap: 12px; padding-block: 20px; }
+#ink-loader[hidden], #ink-retry[hidden] { display: none; }
+#ink-loader span { width: 22px; height: 22px; border: 2px solid #542e1933; border-top-color: var(--reading-accent); border-radius: 50%; animation: spin .9s linear infinite; }
+#ink-retry { padding: 6px 14px; border: 1px solid var(--reading-line); border-radius: 8px; color: inherit; background: transparent; font: inherit; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) {
+  #ink-loader span { animation: none; width: auto; height: auto; border: none; }
+  #ink-loader span::before { content: "Loading…"; }
+}
 .reading-behind-grid { display: grid; gap: 24px; }
 .reading-behind-grid:has(#reading-gallery:not([hidden])):has(#reading-context:not([hidden])) { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
 #reading-gallery figure { margin: 0; }
@@ -112,13 +120,6 @@
     text-align: left;
     font-size: 18px;
     line-height: 1.35;
-  }
-  .reading-behind-scenes {
-    padding: 28px 0 0;
-    border: 0;
-    border-top: 1px solid var(--reading-line);
-    border-radius: 0;
-    background: none;
   }
   .reading-behind-scenes h2 { margin-bottom: 24px; font-size: 38px; }
   .reading-behind-grid:has(#reading-gallery:not([hidden])):has(#reading-context:not([hidden])) {

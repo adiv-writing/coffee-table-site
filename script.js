@@ -121,14 +121,14 @@ if (writingScene && font && characters.every(character => font[character])) {
     if (document.hidden) finishWriting();
   });
   window.addEventListener('pagehide', finishWriting);
-  // A timeout leaves the completed strokes visible, even if assets arrive later.
+  // Start only once the page is ready and the tab is visible.
   const root = document.documentElement;
   const revealObserver = new MutationObserver(startWhenVisible);
   function startWhenVisible() {
     if (root.classList.contains('js-loading') || document.hidden) return;
     revealObserver.disconnect();
     document.removeEventListener('visibilitychange', startWhenVisible);
-    if (!root.classList.contains('loading-timed-out')) write();
+    write();
   }
   revealObserver.observe(root, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('visibilitychange', startWhenVisible);

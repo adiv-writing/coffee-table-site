@@ -18,10 +18,6 @@
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:image" content="https://coffeetablepoetry.com/assets/coffee-table-share.png" />
   <script>
-    document.documentElement.classList.add('js-loading');
-    window.loadingDeadline = setTimeout(() => {
-      document.documentElement.classList.replace('js-loading', 'loading-timed-out');
-    }, 5000);
     if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
       const previousRestoration = history.scrollRestoration;
       history.scrollRestoration = 'manual';
@@ -35,12 +31,74 @@
       }, {once:true});
     }
   </script>
-  <link rel="stylesheet" href="styles.css" />
-  <script src="page-load.js" defer></script>
-  <script src="featured.js" defer></script>
-  <script src="site-header.js" defer></script>
+  <style>
+    .js-loading { background: #d1c1a9; }
+    .js-loading body { visibility: hidden; }
+    #page-loader { display: none; }
+    .js-loading #page-loader {
+      display: grid; visibility: visible; position: fixed; inset: 0; z-index: 100;
+      place-content: center; justify-items: center; background: #d1c1a9; color: #542e19;
+      font: 16px Georgia, serif; text-align: center;
+    }
+    #page-loader::before {
+      content: ""; width: 26px; height: 26px; border: 3px solid #542e1933;
+      border-top-color: currentColor; border-radius: 50%;
+      animation: spin .9s linear infinite, appear .15s .25s backwards;
+    }
+    #page-loader button { padding: 8px 18px; font: inherit; color: inherit; background: transparent; border: 1px solid; border-radius: 8px; cursor: pointer; }
+    @keyframes spin { to { transform: rotate(1turn); } }
+    @keyframes appear { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      #page-loader::before { content: "Loading…"; animation: none; border: 0; width: auto; }
+    }
+  </style>
+  <noscript>
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </noscript>
+  <template id="page-assets">
+    <link rel="stylesheet" href="styles.css?v=2" />
+    <script src="featured.js" defer></script>
+    <script src="site-header.js" defer></script>
+    <script src="phrases.js"></script>
+    <script src="assets/handwriting-font.js"></script>
+    <script src="script.js?v=2" data-entry></script>
+    <script src="brushstrokes.js" data-optional></script>
+  </template>
 </head>
 <body>
+  <div id="page-loader" aria-label="Loading">
+    <div hidden><p role="status">Still loading…</p><button type="button">Retry</button></div>
+  </div>
+  <script>
+    // The loader must be able to recover even when its own script fails.
+    (() => {
+      document.documentElement.classList.add('js-loading');
+      const loader = document.getElementById('page-loader');
+      loader.messageTimer = setTimeout(() => { loader.firstElementChild.hidden = false; }, 10000);
+      let timer, attempt = 0;
+      function boot() {
+        clearTimeout(timer);
+        if (window.retryResource) return;
+        const script = document.createElement('script');
+        script.src = 'page-load.js?v=2' + (attempt ? '&retry=' + Date.now() : '');
+        timer = setTimeout(boot, 20000);
+        script.onload = () => {
+          clearTimeout(timer);
+          window.removeEventListener('online', boot);
+        };
+        script.onerror = () => {
+          if (window.retryResource) return;
+          clearTimeout(timer);
+          script.remove();
+          timer = setTimeout(boot, Math.min(15000, 1000 * 2 ** attempt++));
+        };
+        document.head.append(script);
+      }
+      loader.querySelector('button').onclick = boot;
+      window.addEventListener('online', boot);
+      boot();
+    })();
+  </script>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -123,9 +181,5 @@
     </section>
   </main>
   <footer class="site-footer shell"><span>&copy; <span id="year">2026</span> Poems by Coffee Table&trade;. All rights reserved.</span></footer>
-  <script src="phrases.js"></script>
-  <script src="assets/handwriting-font.js"></script>
-  <script src="script.js"></script>
-  <script src="brushstrokes.js"></script>
 </body>
 </html>

@@ -32,7 +32,7 @@ For Fallen Angels, paste the poem as plain text into `poems/fallen-angels/poem.t
 
 Paste Fallen Angels’ behind-the-scenes text into `poems/fallen-angels/behind-the-scenes.txt`. Separate paragraphs with a blank line.
 
-To add a poem, copy an existing poem directory, rename it, and edit its `poem.js`. Add a matching `<script src="poems/new-poem/poem.js" defer></script>` after the other poem scripts in both `poetry.html` and `poem.html`. Open `poetry.html` in a browser to preview.
+To add a poem, copy an existing poem directory, rename it, and edit its `poem.js`. Add a matching `<script src="poems/new-poem/poem.js" defer></script>` after the other poem scripts inside the `page-assets` template in both `poetry.html` and `poem.html`. Open `poetry.html` in a browser to preview.
 
 Published poems open a reading page when a visitor chooses Read Poem. The page uses the same poem file and shows the original publication link when available.
 

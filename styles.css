@@ -114,18 +114,6 @@ body{overflow-x:clip}
 .hero-bottom > .text-link{margin-left:auto}
 .written-line{display:inline-block}
 .has-tracing .written-line{display:none}
-.js-loading{background:var(--paper)}
-.js-loading body{visibility:hidden}
-.js-loading::before{
-  content:"";position:fixed;inset:0;margin:auto;width:30px;height:30px;
-  border:3px solid #542e1933;border-top-color:#542e19;border-radius:50%;
-  opacity:0;animation:loading-appear .15s .25s forwards,loading-spin .9s linear infinite;
-}
-@keyframes loading-appear{to{opacity:1}}
-@keyframes loading-spin{to{transform:rotate(1turn)}}
-@media(prefers-reduced-motion:reduce){
-  .js-loading::before{content:"Loading…";width:max-content;height:max-content;border:none;opacity:1;animation:none}
-}
 .traced-handwriting{display:block;width:100%;height:auto;overflow:visible;color:#403238}
 .letter-trace{fill:none;stroke:currentColor;stroke-width:2.16;stroke-linecap:round;stroke-linejoin:round}
 .is-writing .letter-trace:not(.started){visibility:hidden}
