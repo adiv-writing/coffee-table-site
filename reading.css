@@ -120,7 +120,7 @@
     border-radius: 0;
     background: none;
   }
-  .reading-behind-scenes h2 { margin-bottom: 24px; font-size: 38px; font-style: normal; }
+  .reading-behind-scenes h2 { margin-bottom: 24px; font-size: 38px; }
   .reading-behind-grid:has(#reading-gallery:not([hidden])):has(#reading-context:not([hidden])) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 36px;
