@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Poetry | Coffee Table</title>
+  <script>
+    document.documentElement.classList.add('js-loading');
+    window.loadingDeadline = setTimeout(() => document.documentElement.classList.remove('js-loading'), 5000);
+  </script>
+  <script src="page-load.js" defer></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="poetry.css">
   <script src="featured.js" defer></script>
@@ -50,7 +55,7 @@
     </div>
     <div class="poetry-layout">
       <div class="poetry-results-heading">
-        <p id="poem-count" role="status"></p>
+        <p id="poem-count" role="status">The library hasn’t loaded yet. <a href="poetry.html">Try again</a></p>
         <div id="poem-sort-control" hidden>
           <label>Sort by
             <span class="poetry-select"><select id="poem-sort"><option value="status" selected>Status</option><option value="date">Publication Date</option><option value="title">Title</option></select></span>

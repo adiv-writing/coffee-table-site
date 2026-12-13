@@ -59,7 +59,7 @@ if (writingScene && font && characters.every(character => font[character])) {
   }
   const strokes = [];
   let totalLength = 0;
-  let frame;
+  let frame, completionTimer;
   artwork.glyphs.forEach(glyph => {
     glyph.node = document.createElementNS(svgNamespace, 'g');
     svg.appendChild(glyph.node);
@@ -70,7 +70,6 @@ if (writingScene && font && characters.every(character => font[character])) {
       glyph.node.appendChild(path);
       const length = path.getTotalLength();
       path.style.strokeDasharray = `${length} ${length}`;
-      path.style.strokeDashoffset = length;
       strokes.push({path, length, start:totalLength});
       totalLength += length;
     });
@@ -78,27 +77,55 @@ if (writingScene && font && characters.every(character => font[character])) {
   fitWriting();
   window.addEventListener('resize', fitWriting);
   writingScene.classList.add('has-tracing');
-  function write() {
+  function finishWriting() {
     cancelAnimationFrame(frame);
-    strokes.forEach(stroke => stroke.path.style.strokeDashoffset = preference.matches ? 0 : stroke.length);
+    clearTimeout(completionTimer);
+    strokes.forEach(stroke => stroke.path.style.strokeDashoffset = 0);
+  }
+  function write() {
     if (preference.matches) return;
-    const start = performance.now() + 200;
+    strokes.forEach(stroke => stroke.path.style.strokeDashoffset = stroke.length);
+    let start;
     const duration = Math.max(4200, Math.min(8000, characters.length * 140)) / 1.2;
+    completionTimer = setTimeout(finishWriting, duration + 700);
     let index = 0;
     function draw(now) {
+      if (start === undefined) {
+        start = now + 200;
+        clearTimeout(completionTimer);
+        completionTimer = setTimeout(finishWriting, duration + 700);
+      }
       const distance = Math.min(1, Math.max(0, now - start) / duration) * totalLength;
       while (index < strokes.length && distance >= strokes[index].start + strokes[index].length) {
         strokes[index++].path.style.strokeDashoffset = 0;
       }
-      if (index === strokes.length) return;
+      if (index === strokes.length) {
+        clearTimeout(completionTimer);
+        return;
+      }
       const stroke = strokes[index];
       stroke.path.style.strokeDashoffset = stroke.length - Math.max(0, distance - stroke.start);
       frame = requestAnimationFrame(draw);
     }
     frame = requestAnimationFrame(draw);
   }
-  preference.addEventListener('change', write);
-  requestAnimationFrame(write);
+  preference.addEventListener('change', finishWriting);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) finishWriting();
+  });
+  window.addEventListener('pagehide', finishWriting);
+  // A timeout leaves the completed strokes visible, even if assets arrive later.
+  const root = document.documentElement;
+  const revealObserver = new MutationObserver(startWhenVisible);
+  function startWhenVisible() {
+    if (root.classList.contains('js-loading') || document.hidden) return;
+    revealObserver.disconnect();
+    document.removeEventListener('visibilitychange', startWhenVisible);
+    if (!root.classList.contains('loading-timed-out')) write();
+  }
+  revealObserver.observe(root, { attributes: true, attributeFilter: ['class'] });
+  document.addEventListener('visibilitychange', startWhenVisible);
+  startWhenVisible();
 }
 
 const contactForm = document.getElementById('contact-form');

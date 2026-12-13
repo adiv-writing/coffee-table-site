@@ -55,14 +55,18 @@ function showGallery(poem) {
 
 async function readTextFile(filename, base) {
   if (filename && location.protocol !== 'file:') {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 9000);
     try {
-      const response = await fetch(new URL(filename, base));
+      const response = await fetch(new URL(filename, base), { signal: controller.signal });
       if (response.ok) {
         const text = await response.text();
         if (text.trim()) return text;
       }
     } catch {
       // Each section can fall back to its inline content.
+    } finally {
+      clearTimeout(timeout);
     }
   }
   return '';
@@ -83,6 +87,10 @@ async function showReadingPage(poem) {
     readTextFile(poem.overviewFile, poem.imageBase)
   ]);
   const poemText = textFile || poem.poem.join('\n');
+  if (poem.textFile && !poemText && location.protocol !== 'file:') {
+    readingStatus.textContent = 'The poem text could not load. Please refresh to try again.';
+    return;
+  }
   text.textContent = poemText;
   text.hidden = !poemText;
   const original = document.querySelector('#reading-original');
@@ -131,7 +139,9 @@ if (position >= 0) {
   document.querySelector('#poem-position').textContent = `${position + 1}/${published.length}`;
   linkPoem('#previous-poem', published[position - 1]);
   linkPoem('#next-poem', published[position + 1]);
-  showReadingPage(published[position]);
+  window.pageContentReady = showReadingPage(published[position]).catch(() => {
+    readingStatus.textContent = 'The poem could not load. Please refresh to try again.';
+  });
 } else {
   readingStatus.textContent = 'This poem is unavailable. You can return to the library to browse other poems.';
 }

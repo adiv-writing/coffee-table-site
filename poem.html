@@ -4,6 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Read a poem | Coffee Table</title>
+  <script>
+    document.documentElement.classList.add('js-loading');
+    window.loadingDeadline = setTimeout(() => document.documentElement.classList.remove('js-loading'), 5000);
+  </script>
+  <script src="page-load.js" defer></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="reading.css">
   <script src="featured.js" defer></script>
@@ -31,7 +36,7 @@
     </div>
   </header>
   <main id="main" class="shell reading-page">
-    <p id="reading-status" role="status"></p>
+    <p id="reading-status" role="status">The poem hasn’t loaded yet. <a href="">Try again</a></p>
     <noscript><p>Enable JavaScript to open the poem page.</p></noscript>
     <article id="reading-entry" hidden>
       <header class="reading-heading">

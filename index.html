@@ -19,7 +19,9 @@
   <meta name="twitter:image" content="https://coffeetablepoetry.com/assets/coffee-table-share.png" />
   <script>
     document.documentElement.classList.add('js-loading');
-    window.addEventListener('load', () => document.documentElement.classList.remove('js-loading'), {once:true});
+    window.loadingDeadline = setTimeout(() => {
+      document.documentElement.classList.replace('js-loading', 'loading-timed-out');
+    }, 5000);
     if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
       const previousRestoration = history.scrollRestoration;
       history.scrollRestoration = 'manual';
@@ -34,6 +36,7 @@
     }
   </script>
   <link rel="stylesheet" href="styles.css" />
+  <script src="page-load.js" defer></script>
   <script src="featured.js" defer></script>
   <script src="site-header.js" defer></script>
 </head>
