@@ -379,6 +379,7 @@ body{position:relative}
 .home-document #contact:target{min-height:calc(100dvh - var(--site-header-height,90px) - 78px)}
 @media(max-width:750px){
   .home-document{--section-spacing:43px;--heading-gap:29.5px}
+  .home-document main > section:not(#home){padding-top:calc(var(--heading-gap) + 4px)}
   .home-document #home{padding-top:32px}
   .hero-heading{margin-bottom:14px}
   .contact-layout h2{margin-top:22.5px}
