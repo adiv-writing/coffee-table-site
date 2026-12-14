@@ -32,26 +32,36 @@ if (writingScene && font && characters.every(character => font[character])) {
     const scale = 0.506;
     const available = Math.max(240, document.documentElement.clientWidth - 40);
     const lineLimit = available / scale - 20;
-    const widths = [];
+    const lines = [];
     let cursor = 0, row = 0, index = 0;
     for (const word of characters.join('').match(/\s+|\S+/g)) {
       const wordGlyphs = glyphs.slice(index, index + Array.from(word).length);
       const wordWidth = wordGlyphs.reduce((sum, glyph) => sum + glyph.advance, 0);
       if (word.trim() && cursor && cursor + wordWidth > lineLimit) {
-        widths[row] = cursor;
         row += 1;
         cursor = 0;
       }
       for (const glyph of wordGlyphs) {
         glyph.row = row;
         glyph.x = cursor;
+        // Spaces affect wrapping, but only visible strokes determine alignment.
+        if (glyph.bounds) {
+          const line = lines[row] ??= {left: Infinity, right: -Infinity};
+          const left = cursor + glyph.bounds.x;
+          line.left = Math.min(line.left, left);
+          line.right = Math.max(line.right, left + glyph.bounds.width);
+        }
         if (cursor || word.trim()) cursor += glyph.advance;
       }
       index += wordGlyphs.length;
     }
-    widths[row] = cursor;
-    const widest = Math.max(...widths);
-    glyphs.forEach(glyph => glyph.node.setAttribute('transform', `translate(${10 + glyph.x + (widest - widths[glyph.row]) / 2} ${glyph.row * 140})`));
+    const widest = Math.max(...lines.map(line => line.right - line.left));
+    for (const glyph of glyphs) {
+      if (!glyph.bounds) continue;
+      const line = lines[glyph.row];
+      const x = 10 + glyph.x + (widest - line.left - line.right) / 2;
+      glyph.node.setAttribute('transform', `translate(${x} ${glyph.row * 140})`);
+    }
     svg.setAttribute('viewBox', `0 0 ${widest + 20} ${155 + row * 140}`);
     paragraph.style.width = `${available}px`;
     svg.style.width = `${(widest + 20) * scale}px`;
@@ -74,6 +84,13 @@ if (writingScene && font && characters.every(character => font[character])) {
       totalLength += length;
     });
   });
+  // Measure each distinct letter once, before animation or resizing.
+  const bounds = new Map();
+  for (const glyph of glyphs) {
+    if (!glyph.contours.length) continue;
+    if (!bounds.has(glyph.character)) bounds.set(glyph.character, glyph.node.getBBox());
+    glyph.bounds = bounds.get(glyph.character);
+  }
   fitWriting();
   window.addEventListener('resize', fitWriting);
   writingScene.classList.add('has-tracing');

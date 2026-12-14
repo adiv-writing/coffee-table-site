@@ -329,7 +329,6 @@ body{position:relative}
   .site-header{padding-top:14px;padding-bottom:14px}
   .header-inner{row-gap:10px}
   .site-header nav{width:100%;justify-content:space-between;gap:16px}
-  .hero{padding-top:38px}
   .coffee-drawing{width:min(356.25px,100vw)}
   .writing-card{padding:28px 24px;min-height:350px}
 }
@@ -366,7 +365,20 @@ body{position:relative}
 }
 
 @media(max-width:750px){
-  #contact{--contact-top-padding:95px;padding-top:var(--contact-top-padding);scroll-margin-top:calc(12px - var(--contact-top-padding))}
+  .home-document{--section-spacing:43px;--heading-gap:calc(var(--section-spacing) / 2)}
+  .home-document main > section{padding-block:calc(var(--heading-gap) + 8px) var(--section-spacing)}
+  .home-document #home{padding-top:32px}
+  /* Account for the space below the signature's baseline. */
+  .home-document #about{padding-bottom:calc(var(--section-spacing) - 8.5px)}
+  .hero-heading{margin-bottom:14px}
+  .home-document .section-top{margin-bottom:var(--heading-gap)}
+  /* Allow a little extra space above the card's solid edge. */
+  .writing-section .section-top{margin-bottom:calc(var(--heading-gap) + 11px)}
+  .section-top .eyebrow{margin-block:0}
+  .contact-layout{row-gap:0}
+  .contact-layout h2{margin-block:calc(var(--heading-gap) + 1px) 22px}
+  /* Leave enough scroll room for the final section, accounting for the footer. */
+  .home-document #contact:target{min-height:calc(100dvh - var(--site-header-height,65px) - 78px)}
 }
 
 .poetry-card{position:relative}

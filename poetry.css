@@ -122,7 +122,7 @@
 .poem-extra h3 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; }
 .poem-extra p { line-height: 1.5; }
 #poem-note { margin-top: var(--poem-detail-gap); padding-top: var(--poem-detail-gap); border-top-color: var(--poetry-control-line); }
-#poem-note p { margin: 0; }
+#poem-note p { margin: 0; text-indent: -1px; }
 .poetry-page :is(button, input, select):focus-visible { outline: 2px solid var(--poetry-accent); outline-offset: 2px; }
 
 @media (max-width: 750px) {
