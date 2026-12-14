@@ -364,21 +364,24 @@ body{position:relative}
   .contact-form .button > span[aria-hidden="true"]{display:inline}
 }
 
+.home-document{--section-spacing:42.5px;--heading-gap:40.5px}
+.home-document main > section{padding-block:var(--heading-gap) var(--section-spacing)}
+.home-document #home{padding-top:43px}
+.hero-heading{margin-bottom:19px}
+/* Compensate for the space inside the author's first and last lines. */
+.home-document #about{padding-bottom:calc(var(--section-spacing) - 8.5px)}
+.about-section .section-top{margin-bottom:calc(var(--heading-gap) - 8px)}
+.writing-section .section-top{margin-bottom:calc(var(--heading-gap) + 3px)}
+.section-top .eyebrow{margin-block:0}
+.contact-layout{row-gap:0}
+.contact-layout h2{margin-block:calc(var(--heading-gap) - .145em) 22px}
+/* Leave enough scroll room for the final section, accounting for the footer. */
+.home-document #contact:target{min-height:calc(100dvh - var(--site-header-height,90px) - 78px)}
 @media(max-width:750px){
-  .home-document{--section-spacing:43px;--heading-gap:calc(var(--section-spacing) / 2)}
-  .home-document main > section{padding-block:calc(var(--heading-gap) + 8px) var(--section-spacing)}
+  .home-document{--section-spacing:43px;--heading-gap:29.5px}
   .home-document #home{padding-top:32px}
-  /* Account for the space below the signature's baseline. */
-  .home-document #about{padding-bottom:calc(var(--section-spacing) - 8.5px)}
   .hero-heading{margin-bottom:14px}
-  .home-document .section-top{margin-bottom:var(--heading-gap)}
-  /* Allow a little extra space above the card's solid edge. */
-  .writing-section .section-top{margin-bottom:calc(var(--heading-gap) + 11px)}
-  .section-top .eyebrow{margin-block:0}
-  .contact-layout{row-gap:0}
-  .contact-layout h2{margin-block:calc(var(--heading-gap) + 1px) 22px}
-  /* Leave enough scroll room for the final section, accounting for the footer. */
-  .home-document #contact:target{min-height:calc(100dvh - var(--site-header-height,65px) - 78px)}
+  .contact-layout h2{margin-top:22.5px}
 }
 
 .poetry-card{position:relative}
