@@ -326,7 +326,7 @@ body{position:relative}
 }
 @media(max-width:750px){
   html{scroll-padding-top:var(--site-header-height,65px)}
-  .site-header{padding-top:14px;padding-bottom:14px}
+  .site-header{padding-top:13px;padding-bottom:14px;border-block:1px solid var(--forest)}
   .header-inner{row-gap:10px}
   .site-header nav{width:100%;justify-content:space-between;gap:16px}
   .coffee-drawing{width:min(356.25px,100vw)}
@@ -343,11 +343,6 @@ body{position:relative}
 }
 
 @media(max-width:750px){
-  .site-header{border-bottom:3px solid var(--forest)}
-}
-
-@media(max-width:750px){
-  .site-header{border-bottom-width:1px}
   .header-inner{justify-content:flex-start}
   .site-header nav{display:none}
 }
@@ -364,9 +359,9 @@ body{position:relative}
   .contact-form .button > span[aria-hidden="true"]{display:inline}
 }
 
-.home-document{--section-spacing:42.5px;--heading-gap:40.5px}
-.home-document main > section{padding-block:var(--heading-gap) var(--section-spacing)}
-.home-document #home{padding-top:43px}
+.home-document{--section-spacing:50.5px;--heading-gap:40.5px;--section-top:48.5px}
+.home-document main > section{padding-block:var(--section-top) var(--section-spacing)}
+.home-document #home{padding-block:43px 42.5px}
 .hero-heading{margin-bottom:19px}
 /* Compensate for the space inside the author's first and last lines. */
 .home-document #about{padding-bottom:calc(var(--section-spacing) - 8.5px)}
@@ -375,12 +370,9 @@ body{position:relative}
 .section-top .eyebrow{margin-block:0}
 .contact-layout{row-gap:0}
 .contact-layout h2{margin-block:calc(var(--heading-gap) - .145em) 22px}
-/* Leave enough scroll room for the final section, accounting for the footer. */
-.home-document #contact:target{min-height:calc(100dvh - var(--site-header-height,90px) - 78px)}
 @media(max-width:750px){
-  .home-document{--section-spacing:43px;--heading-gap:29.5px}
-  .home-document main > section:not(#home){padding-top:calc(var(--heading-gap) + 4px)}
-  .home-document #home{padding-top:32px}
+  .home-document{--section-spacing:51px;--heading-gap:29.5px;--section-top:41.5px}
+  .home-document #home{padding-block:32px 43px}
   .hero-heading{margin-bottom:14px}
   .contact-layout h2{margin-top:22.5px}
 }
@@ -425,5 +417,7 @@ html{-webkit-tap-highlight-color:rgba(84,46,25,.14)}
 #contact-form :is(input,textarea),#poem-search{caret-color:auto}
 @media(min-width:751px){
   html{scroll-padding-top:var(--site-header-height,90px)}
+  .site-header{padding-block:28.5px 29.5px;border-block:1px solid var(--forest)}
+  .site-header .wordmark{position:relative;top:-1px}
 }
 .site-header .site-nav a:hover{text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 55%,transparent)}
