@@ -8,7 +8,7 @@ Open `index.html` in a browser, or in this folder run `python3 -m http.server 80
 
 ## Editing the poetry library
 
-Each poem lives in its own directory under `poems/`. Edit its `poem.js` file to update the library. The four current entries are `fallen-angels`, `windmills`, `jars-of-nutella`, and `well-meaning-advice`.
+Each poem lives in its own directory under `poems/`. Edit its `poem.js` file to update the library. When adding a poem, include its script in both `poetry.html` and `poem.html` alongside the other poem scripts.
 
 | Field | What to enter |
 | --- | --- |
