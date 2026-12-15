@@ -77,7 +77,7 @@ async function readTextFile(filename, base, attempt = 0) {
 }
 
 async function showReadingPage(poem) {
-  document.title = `${poem.title} | Coffee Table`;
+  document.title = `${poem.title} | Poems By Coffee Table`;
   document.querySelector('#reading-title').textContent = poem.title;
   const date = document.querySelector('#reading-date');
   date.dateTime = poem.publicationDate;
