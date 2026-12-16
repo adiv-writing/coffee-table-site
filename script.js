@@ -163,13 +163,11 @@ if (contactForm) {
     const data = new FormData(contactForm);
     if (data.get('botcheck')) return;
     data.delete('redirect');
-    const buttonContent = submitButton.innerHTML;
     sending = true;
     submitButton.disabled = true;
-    submitButton.textContent = 'Sending�';
     contactForm.setAttribute('aria-busy', 'true');
     result.dataset.state = 'sending';
-    result.textContent = 'Sending your message�';
+    result.textContent = 'Sending your message...';
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 20000);
     try {
@@ -189,7 +187,7 @@ if (contactForm) {
       }
       contactForm.reset();
       result.dataset.state = 'success';
-      result.textContent = 'Thank you. Your message has been sent.';
+      result.textContent = 'Thank you! Your message has been sent.';
     } catch {
       result.dataset.state = 'error';
       result.textContent = 'Unable to send your message. Please check your connection and try again.';
@@ -197,7 +195,6 @@ if (contactForm) {
       clearTimeout(timeout);
       sending = false;
       submitButton.disabled = false;
-      submitButton.innerHTML = buttonContent;
       contactForm.removeAttribute('aria-busy');
     }
   });
