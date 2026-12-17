@@ -198,29 +198,41 @@
     padding: 0; border-radius: 50%; border: 1px solid var(--poetry-control-line);
     background: var(--poetry-surface); color: inherit; font: inherit; cursor: pointer;
   }
-  #toggle-filters[aria-expanded="true"],
-  .poetry-filter-selects .filter-label {
-    background: #bea98f;
-  }
   #toggle-filters:focus-visible { outline: none; color: var(--poetry-accent); }
   #toggle-filters[aria-expanded="true"] {
+    background: #bea98f;
     outline: 2px solid var(--poetry-accent);
     outline-offset: 2px;
   }
   #toggle-filters[aria-expanded="false"] + .poetry-filter-selects { display: none; }
   .poetry-filter-selects {
     display: grid; grid-column: 1 / -1;
+    position: relative;
+    padding: 9px;
+    margin-top: 3px;
+    background: #bea98f;
+    border-radius: 16px;
+    box-shadow: inset 0 0 0 1px var(--poetry-control-line);
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(4px, 1.8vw, 8px);
   }
+  .poetry-filter-selects::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    right: calc(var(--search-height) / 2 - 0.5px);
+    width: 1px;
+    height: 10px;
+    background: var(--poetry-accent);
+  }
   .poetry-filter-selects .poetry-select {
-    color: #66513d;
     border-radius: 999px;
     --select-padding: clamp(6px, 2.5vw, 12px);
     min-width: 0;
     font-size: var(--control-text);
   }
   .filter-label {
+    background: var(--poetry-surface);
     display: flex;
     align-items: center;
     padding: 0 calc(var(--select-padding) + 13px) 0 var(--select-padding);
