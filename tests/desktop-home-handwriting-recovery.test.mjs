@@ -1,3 +1,4 @@
+// noinspection JSUnusedGlobalSymbols
 export default {
   name: 'desktop-home-handwriting-recovery',
   width: 1200,

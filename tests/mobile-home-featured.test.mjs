@@ -1,3 +1,4 @@
+// noinspection JSUnusedGlobalSymbols
 export default {
   name: 'mobile-home-featured',
   width: 390,

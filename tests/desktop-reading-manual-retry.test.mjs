@@ -1,3 +1,4 @@
+// noinspection JSUnusedGlobalSymbols
 export default {
  name: 'desktop-reading-manual-retry', width: 1200, start: 'poem.html?poem=fallen-angels',
  setup(api, step) {

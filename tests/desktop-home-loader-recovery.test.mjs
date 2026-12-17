@@ -1,3 +1,4 @@
+// noinspection JSUnusedGlobalSymbols
 export default {
   name: 'desktop-home-loader-recovery',
   width: 1200,

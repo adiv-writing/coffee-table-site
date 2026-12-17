@@ -1,3 +1,4 @@
+// noinspection JSUnusedGlobalSymbols
 export default {
  name: 'mobile-photo-recovery', width: 390, start: 'poem.html?poem=fallen-angels',
  network: [{match:'recovered-draft\\.png$',failures:2}],

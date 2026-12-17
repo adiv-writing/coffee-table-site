@@ -1,3 +1,4 @@
+// noinspection JSUnusedGlobalSymbols
 export default {
   name: 'mobile-search-history-denied-storage',
   width: 390,

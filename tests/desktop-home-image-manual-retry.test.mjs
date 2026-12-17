@@ -1,3 +1,4 @@
+// noinspection JSUnusedGlobalSymbols
 export default {
   name: 'desktop-home-image-manual-retry',
   width: 1200,

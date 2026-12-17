@@ -1,3 +1,4 @@
+// noinspection JSUnusedGlobalSymbols
 export default {
   name: 'desktop-multi-select-filters',
   width: 1200,

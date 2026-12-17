@@ -1,3 +1,4 @@
+// noinspection JSUnusedGlobalSymbols
 export default {
  name: 'mobile-reading-assets-recovery', width: 390, start: 'poem.html?poem=fallen-angels',
  network: [{match:'reading\\.css$',failures:1},{match:'reading\\.js$',failures:1},

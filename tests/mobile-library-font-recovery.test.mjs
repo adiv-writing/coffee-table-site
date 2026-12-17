@@ -1,3 +1,4 @@
+// noinspection JSUnusedGlobalSymbols
 export default {
  name: 'mobile-library-font-recovery', width: 390,
  network: [{match: 'dm-sans-normal-latin\\.woff2$', failures: 1}],

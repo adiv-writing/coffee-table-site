@@ -1,3 +1,4 @@
+// noinspection JSUnusedGlobalSymbols
 export default {
  name: 'desktop-photo-recovery', width: 1200, start: 'poem.html?poem=fallen-angels',
  network: [{match:'recovered-draft\\.png$',failures:2}],
