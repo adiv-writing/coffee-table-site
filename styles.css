@@ -449,19 +449,15 @@ html{-webkit-tap-highlight-color:rgba(84,46,25,.14)}
 .contact-form :is(input,textarea),#poem-search{caret-color:auto}
 html:has(#subscribe:target, #contact:target){scroll-behavior:auto}
 #subscribe{background:var(--paper)}
-.home-document #subscribe{padding-bottom:3px}
-#subscribe-form{container-type:inline-size}
-#signup-result{display:block;height:2lh;line-height:1.35;overflow-y:auto;overflow-wrap:anywhere}
+.home-document :is(#subscribe,#contact){padding-bottom:3px}
+#subscribe-form,#contact-form{container-type:inline-size}
+#signup-result,#contact-result{display:block;margin-top:14px;height:2lh;line-height:1.35;overflow-y:auto;overflow-wrap:anywhere}
 #signup-result a{color:var(--forest);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 #signup-result a:hover{color:var(--ink)}
-@container (max-width:440px){#signup-result{height:3lh}}
-@container (max-width:300px){#signup-result{height:4lh}}
+@container (max-width:440px){#signup-result,#contact-result{height:3lh}}
+@container (max-width:300px){#signup-result,#contact-result{height:4lh}}
 #contact .contact-copy{grid-row:2;margin-top:calc(var(--heading-gap) - 16px)}
-.home-document #contact{padding-bottom:12px}
-#contact-form{margin-top:17px;container-type:inline-size}
-#contact-result{display:block;margin-top:8px;min-height:1lh;line-height:1.35}
-@container (max-width:600px){#contact-result{min-height:2lh}}
-@container (max-width:310px){#contact-result{min-height:3lh}}
+#contact-form{margin-top:17px}
 .home-footer{background:#baa488}
 #subscribe h2{white-space:normal;font-size:clamp(32.768px,4.096vw,55.296px)}
 #contact .form-intro{font-size:35.42px}
