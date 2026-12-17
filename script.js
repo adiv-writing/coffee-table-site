@@ -152,6 +152,94 @@ if (writingScene && font && characters.every(character => font[character])) {
   startWhenVisible();
 }
 
+const signup = document.getElementById('subscribe-form');
+const signupResult = document.getElementById('signup-result');
+function showSignupSuccess() {
+  signupResult.dataset.state = 'success';
+  signupResult.textContent = 'Check your inbox. Please confirm your email address to complete your subscription.';
+}
+
+const subscription = new URLSearchParams(location.search).get('subscription');
+if (subscription === 'pending') {
+  showSignupSuccess();
+} else if (subscription === 'confirmed') {
+  signup.parentElement.hidden = true;
+  document.getElementById('subscription-confirmed').hidden = false;
+}
+
+signup.addEventListener('input', () => { signupResult.textContent = ''; });
+signup.addEventListener('invalid', () => {
+  signupResult.dataset.state = 'error';
+  signupResult.textContent = 'Please enter a valid email address.';
+}, true);
+signup.addEventListener('submit', async event => {
+  event.preventDefault();
+  const button = signup.querySelector('button');
+  const email = signup.elements.email_address;
+  if (button.disabled) return;
+  button.disabled = true;
+  email.readOnly = true;
+  signupResult.textContent = '';
+  signupResult.dataset.state = 'error';
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const response = await fetch(signup.action, {
+      method: 'POST',
+      headers: {Accept: 'application/json'},
+      body: new FormData(signup),
+      signal: controller.signal
+    });
+    const result = await response.json();
+    // Kit also returns HTTP 200 for validation failures.
+    if (!response.ok || result.status !== 'success') {
+      if (result.status === 'quarantined' && result.url) {
+        const url = new URL(result.url, signup.action);
+        if (url.protocol === 'https:' && /(^|\.)(kit|convertkit)\.com$/.test(url.hostname)) {
+          const link = document.createElement('a');
+          link.href = url.href;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.setAttribute('aria-label', 'Continue to verification (opens in a new tab)');
+          link.textContent = 'Continue to verification ↗';
+          signupResult.append('Please verify your subscription to continue. ', link);
+          return;
+        }
+      }
+      signupResult.textContent = result.errors?.messages?.[0] ||
+        'We couldn’t complete your signup. Please try again later.';
+      return;
+    }
+    showSignupSuccess();
+  } catch {
+    signupResult.textContent = 'We couldn’t verify your signup. Check your inbox before trying again.';
+  } finally {
+    clearTimeout(timeout);
+    email.readOnly = false;
+    button.disabled = false;
+  }
+});
+
+const copyEmail = document.getElementById('copy-email');
+if (copyEmail && navigator.clipboard?.writeText) {
+  const address = document.getElementById('direct-address');
+  const feedback = document.getElementById('copy-result');
+  let clearFeedback;
+  copyEmail.hidden = false;
+  copyEmail.addEventListener('click', async () => {
+    let duration = 900;
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      feedback.textContent = 'Copied';
+    } catch {
+      feedback.textContent = 'Copy failed';
+      duration = 4000;
+    }
+    clearTimeout(clearFeedback);
+    clearFeedback = setTimeout(() => { feedback.textContent = ''; }, duration);
+  });
+}
+
 const contactForm = document.getElementById('contact-form');
 if (contactForm) {
   const submitButton = contactForm.querySelector('button[type="submit"]');

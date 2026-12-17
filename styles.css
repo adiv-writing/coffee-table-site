@@ -221,6 +221,14 @@ html{overflow-x:clip}
 .contact-form input:not([type=hidden]):not([type=checkbox]),.contact-form textarea{display:block;width:100%;border:1px solid #aaa395;border-radius:0;background:#f9f6ee80;color:var(--ink);padding:13px 14px;font:400 16px/1.5 'DM Sans',Arial,sans-serif}
 .contact-form textarea{resize:vertical;min-height:140px}
 .contact-form input:focus-visible,.contact-form textarea:focus-visible{outline:2px solid var(--forest);outline-offset:2px}
+/* Cover the browser's autofill tint with the field's cream and section colors blended together. */
+#subscribe-form{--autofill-bg:color-mix(in srgb,var(--cream) 50.2%,var(--paper))}
+#contact-form{--autofill-bg:color-mix(in srgb,var(--cream) 50.2%,#baa488)}
+.contact-form :is(input,textarea):is(:autofill,:-webkit-autofill){
+  box-shadow:inset 0 0 0 1000px var(--autofill-bg);
+  -webkit-text-fill-color:var(--ink);
+  caret-color:var(--ink);
+}
 .contact-form .button{border:0;border-radius:0;cursor:pointer;font-family:inherit;line-height:1.5}
 .contact-form .button:focus-visible{outline:2px solid var(--forest);outline-offset:4px}
 .contact-form .button:disabled{opacity:.65;cursor:wait}
@@ -438,7 +446,46 @@ body{position:relative}
 .site-header{position:sticky;top:0;z-index:20}
 html, body *{caret-color:transparent}
 html{-webkit-tap-highlight-color:rgba(84,46,25,.14)}
-#contact-form :is(input,textarea),#poem-search{caret-color:auto}
+.contact-form :is(input,textarea),#poem-search{caret-color:auto}
+html:has(#subscribe:target, #contact:target){scroll-behavior:auto}
+#subscribe{background:var(--paper)}
+.home-document #subscribe{padding-bottom:3px}
+#subscribe-form{container-type:inline-size}
+#signup-result{display:block;height:2lh;line-height:1.35;overflow-y:auto;overflow-wrap:anywhere}
+#signup-result a{color:var(--forest);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#signup-result a:hover{color:var(--ink)}
+@container (max-width:440px){#signup-result{height:3lh}}
+@container (max-width:300px){#signup-result{height:4lh}}
+#contact .contact-copy{grid-row:2;margin-top:calc(var(--heading-gap) - 16px)}
+.home-document #contact{padding-bottom:12px}
+#contact-form{margin-top:17px;container-type:inline-size}
+#contact-result{display:block;margin-top:8px;min-height:1lh;line-height:1.35}
+@container (max-width:600px){#contact-result{min-height:2lh}}
+@container (max-width:310px){#contact-result{min-height:3lh}}
+.home-footer{background:#baa488}
+#subscribe h2{white-space:normal;font-size:clamp(32.768px,4.096vw,55.296px)}
+#contact .form-intro{font-size:35.42px}
+@media(max-width:750px){
+  #subscribe h2{font-size:40.96px}
+  #contact .form-intro{font-size:30.36px}
+}
+.direct-email{margin:6px 0 0;font:italic 400 clamp(16.8px,1.8vw,19.2px)/1.35 Georgia,serif}
+@media(max-width:750px){.direct-email{margin-top:14px}}
+@media(max-width:750px){
+  .contact-copy > .form-intro:first-child{font-size:24px}
+  .form-intro > span{display:block}
+}
+.email-address{display:inline-flex;align-items:center;max-width:100%;vertical-align:baseline}
+.direct-email a{overflow-wrap:anywhere;color:var(--forest)}
+.direct-email a:hover{text-decoration:underline}
+#copy-email{padding:10px;border:0;background:transparent;color:var(--forest);cursor:pointer;line-height:0}
+#copy-email:hover{color:var(--ink)}
+.copy-control{position:relative;display:flex}
+.copy-tooltip{position:absolute;z-index:1;top:calc(100% - 5px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:4px 8px;border-radius:4px;background:#542e19;color:white;font:400 .8rem/1.3 'DM Sans',Arial,sans-serif;opacity:0;pointer-events:none}
+#copy-email:is(:hover,:focus-visible) + .copy-tooltip{opacity:1}
+@media(max-width:750px),(hover:none){.copy-tooltip{display:none}}
+#copy-result{position:relative;top:2px;color:var(--forest);font:400 14px/1.4 'DM Sans',Arial,sans-serif}
+#copy-result:not(:empty){margin-left:-4px}
 @media(min-width:751px){
   html{scroll-padding-top:var(--site-header-height,90px)}
   /* noinspection CssNonIntegerLengthInPixels */

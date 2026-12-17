@@ -40,6 +40,7 @@
           </div>
         </div>
       </section>
+      <a class="reading-subscribe" href="index.html#subscribe">Subscribe to Coffee Table Monthly <span aria-hidden="true">→</span></a>
       <nav class="reading-pagination" aria-label="Poems by publication date">
         <a id="previous-poem" aria-label="Previous poem" {{previous}}>‹</a>
         <span id="poem-position">{{position}}</span>

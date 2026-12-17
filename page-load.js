@@ -130,6 +130,20 @@
     document.documentElement.classList.remove('js-loading');
     clearTimeout(loader.messageTimer);
     loader.remove();
+    // The browser may follow a homepage fragment before styles and fonts load.
+    const section = document.querySelector('#subscribe:target, #contact:target');
+    if (section) {
+      await document.fonts.ready;
+      function alignSection() {
+        if (!section.matches(':target')) return;
+        window.updateHeaderHeight();
+        const header = document.querySelector('.site-header').getBoundingClientRect();
+        const top = window.scrollY + section.getBoundingClientRect().top - header.height;
+        window.scrollTo({top: Math.ceil(top), behavior: 'instant'});
+      }
+      alignSection();
+      requestAnimationFrame(alignSection);
+    }
     const decoration = assets.querySelector('script[data-optional]');
     if (decoration) {
       const script = document.createElement('script');

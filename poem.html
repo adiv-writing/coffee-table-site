@@ -37,14 +37,14 @@
   </style>
   <noscript>
     <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="stylesheet" href="reading.css?v=8">
+    <link rel="stylesheet" href="reading.css?v=9">
   </noscript>
   <template id="page-assets">
     <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="stylesheet" href="reading.css?v=8">
+    <link rel="stylesheet" href="reading.css?v=9">
     <script src="site-header.js"></script>
     <script src="library-context.js"></script>
-    <script src="reading.js?v=8" data-entry></script>
+    <script src="reading.js?v=9" data-entry></script>
   </template>
 </head>
 <body>
@@ -62,7 +62,7 @@
         clearTimeout(timer);
         if (window.retryResource) return;
         const script = document.createElement('script');
-        script.src = 'page-load.js?v=7' + (attempt ? '&retry=' + Date.now() : '');
+        script.src = 'page-load.js?v=3' + (attempt ? '&retry=' + Date.now() : '');
         timer = setTimeout(boot, 20000);
         script.onload = () => {
           clearTimeout(timer);
@@ -90,8 +90,9 @@
         <a href="index.html">Home</a>
         <a href="poetry.html">Poetry</a>
         <a href="poem.html?poem=fallen-angels" data-featured>Featured</a>
-        <a class="mobile-nav-only" href="index.html#about">About</a>
+        <a href="index.html#subscribe">Subscribe</a>
         <a href="index.html#contact">Contact</a>
+        <a class="mobile-nav-only" href="index.html#about">About</a>
       </nav>
     </div>
   </header>
@@ -184,6 +185,7 @@ for the same.</p>
           </div>
         </div>
       </section>
+      <a class="reading-subscribe" href="index.html#subscribe">Subscribe to Coffee Table Monthly <span aria-hidden="true">→</span></a>
       <nav class="reading-pagination" aria-label="Poems by publication date">
         <a id="previous-poem" aria-label="Previous poem" role="link" aria-disabled="true">‹</a>
         <span id="poem-position">1/1</span>

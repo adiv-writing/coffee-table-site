@@ -37,8 +37,9 @@
         <a href="index.html">Home</a>
         <a href="poetry.html"{{current}}>Poetry</a>
         <a href="{{featured}}" data-featured>Featured</a>
-        <a class="mobile-nav-only" href="index.html#about">About</a>
+        <a href="index.html#subscribe">Subscribe</a>
         <a href="index.html#contact">Contact</a>
+        <a class="mobile-nav-only" href="index.html#about">About</a>
       </nav>
     </div>
   </header>

@@ -68,6 +68,24 @@
 #reading-context p { margin-top: 0; }
 #reading-context p:last-child { margin-bottom: 0; }
 
+.reading-subscribe {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 20px 0 0 auto;
+  padding: 12px 16px;
+  border-radius: 6px;
+  background: var(--reading-accent);
+  color: white;
+  font: 600 15px/1.4 'DM Sans', sans-serif;
+  text-wrap: balance;
+}
+.reading-subscribe:hover { background: var(--reading-ink); }
+@media (max-width: 750px) {
+  .reading-subscribe { margin-inline: auto; text-align: center; }
+}
 .reading-pagination { display: flex; justify-content: center; align-items: center; gap: 12px; margin-top: 24px; padding-top: 14px; border-top: 1px solid var(--reading-line); font-variant-numeric: tabular-nums; }
 /* noinspection CssNonIntegerLengthInPixels */
 .reading-pagination a { display: grid; place-items: center; width: 44px; height: 44px; color: inherit; font: 28px/1 'DM Sans', sans-serif; border: 1.5px solid var(--reading-line); border-radius: 8px; }

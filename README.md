@@ -68,8 +68,8 @@ Official docs: https://docs.github.com/en/pages/configuring-a-custom-domain-for-
 
 ## Contact
 
-The contact form posts to Web3Forms using a public access key, keeping the receiving email out of the page. JavaScript shows inline success/error feedback, prevents duplicate submissions, and preserves messages on failure. Without JavaScript, the form uses Web3Forms' hosted success page. Name, email and message are required; a hidden honeypot helps filter spam. Never put private email passwords or secret API keys in client-side HTML/JS.
+The contact form posts to Web3Forms using a public access key. A separate mailto link displays the public contact address below the form. JavaScript shows inline success/error feedback, prevents duplicate submissions, and preserves messages on failure. Without JavaScript, the form uses Web3Forms' hosted success page. Name, email and message are required. A hidden honeypot helps filter spam. Never put private email passwords or secret API keys in client-side HTML/JS.
 
 ## Notes
 
-Fonts are served locally from `assets/fonts/`; page loads do not contact Google Fonts. Font licenses are included. Web3Forms is the only external runtime service, contacted when the contact form is submitted.
+Fonts are served locally from `assets/fonts/`. Font licenses are included. Newsletter signups go to Kit (form 10349678) and contact messages go to Web3Forms when the respective form is submitted. Set the Kit incentive email confirmation destination to https://coffeetablepoetry.com/?subscription=confirmed#subscribe. The pending message appears inline.

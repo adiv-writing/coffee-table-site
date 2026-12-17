@@ -62,7 +62,7 @@
         clearTimeout(timer);
         if (window.retryResource) return;
         const script = document.createElement('script');
-        script.src = 'page-load.js?v=7' + (attempt ? '&retry=' + Date.now() : '');
+        script.src = 'page-load.js?v=3' + (attempt ? '&retry=' + Date.now() : '');
         timer = setTimeout(boot, 20000);
         script.onload = () => {
           clearTimeout(timer);
@@ -90,8 +90,9 @@
         <a href="index.html">Home</a>
         <a href="poetry.html" aria-current="page">Poetry</a>
         <a href="poem.html?poem=fallen-angels" data-featured>Featured</a>
-        <a class="mobile-nav-only" href="index.html#about">About</a>
+        <a href="index.html#subscribe">Subscribe</a>
         <a href="index.html#contact">Contact</a>
+        <a class="mobile-nav-only" href="index.html#about">About</a>
       </nav>
     </div>
   </header>
