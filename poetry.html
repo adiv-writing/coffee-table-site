@@ -10,82 +10,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Library | Poems By Coffee Table</title>
+  <meta name="description" content="Browse published and upcoming poems by Coffee Table, with publication dates and journals.">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
   <link rel="canonical" href="https://coffeetablepoetry.com/poetry.html">
-  <style>
-    .js-loading { background: #d1c1a9; }
-    .js-loading body { visibility: hidden; }
-    #page-loader { display: none; }
-    .js-loading #page-loader {
-      display: grid; visibility: visible; position: fixed; inset: 0; z-index: 100;
-      place-content: center; justify-items: center; background: #d1c1a9; color: #542e19;
-      font: 16px Georgia, serif; text-align: center;
-    }
-    #page-loader::before {
-      content: ""; width: 26px; height: 26px; border: 3px solid #542e1933;
-      border-top-color: currentColor; border-radius: 50%;
-      animation: spin .9s linear infinite, appear .15s .25s backwards;
-    }
-    #page-loader button { padding: 8px 18px; font: inherit; color: inherit; background: transparent; border: 1px solid; border-radius: 8px; cursor: pointer; }
-    @keyframes spin { to { transform: rotate(1turn); } }
-    @keyframes appear { from { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) {
-      #page-loader::before { content: "Loading…"; animation: none; border: 0; width: auto; }
-    }
-  </style>
-  <noscript>
-    <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="stylesheet" href="poetry.css">
-  </noscript>
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="poetry.css?v=4">
+  <script src="site-header.js" defer></script>
+  <script src="page-load.js?v=4" defer></script>
   <template id="page-assets">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="stylesheet" href="poetry.css">
-    <script src="featured.js" defer></script>
-    <script src="site-header.js" defer></script>
-    <script src="poems.js" defer></script>
-    <script src="poems/fallen-angels/poem.js" defer></script>
-    <script src="poems/windmills/poem.js" defer></script>
-    <script src="poems/jars-of-nutella/poem.js" defer></script>
-    <script src="poems/well-meaning-advice/poem.js" defer></script>
-    <script src="poems/southern-negotiations/poem.js" defer></script>
-    <script src="poems/random-rankings-pt-1/poem.js" defer></script>
-    <script src="poetry.js" data-entry></script>
+    <script src="library-context.js"></script>
+    <script src="poetry.js?v=4" data-entry></script>
   </template>
 </head>
 <body class="poetry-page">
-  <div id="page-loader" aria-label="Loading">
-    <div hidden><p role="status">Still loading…</p><button type="button">Retry</button></div>
-  </div>
-  <script>
-    // The loader must be able to recover even when its own script fails.
-    (() => {
-      document.documentElement.classList.add('js-loading');
-      const loader = document.getElementById('page-loader');
-      loader.messageTimer = setTimeout(() => { loader.firstElementChild.hidden = false; }, 10000);
-      let timer, attempt = 0;
-      function boot() {
-        clearTimeout(timer);
-        if (window.retryResource) return;
-        const script = document.createElement('script');
-        script.src = 'page-load.js?v=2' + (attempt ? '&retry=' + Date.now() : '');
-        timer = setTimeout(boot, 20000);
-        script.onload = () => {
-          clearTimeout(timer);
-          window.removeEventListener('online', boot);
-        };
-        script.onerror = () => {
-          if (window.retryResource) return;
-          clearTimeout(timer);
-          script.remove();
-          timer = setTimeout(boot, Math.min(15000, 1000 * 2 ** attempt++));
-        };
-        document.head.append(script);
-      }
-      loader.querySelector('button').onclick = boot;
-      window.addEventListener('online', boot);
-      boot();
-    })();
-  </script>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -94,7 +31,7 @@
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="poetry.html" aria-current="page">Poetry</a>
-        <a href="poetry.html" data-featured>Featured</a>
+        <a href="poem.html?poem=fallen-angels" data-featured>Featured</a>
         <a class="mobile-nav-only" href="index.html#about">About</a>
         <a href="index.html#contact">Contact</a>
       </nav>
@@ -104,26 +41,34 @@
     <h1>Welcome to the Library</h1>
     <p class="poetry-intro">Published poems can be read here.</p>
     <div class="poetry-filters" hidden>
-      <div class="poetry-filter-selects">
-        <label class="poetry-select"><span class="visually-hidden">Publication status</span>
+      <button id="toggle-filters" aria-label="Filters" type="button" aria-expanded="false" aria-controls="filter-options">
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M1 3h18M1 10h18M1 17h18M6 0v6m8 1v6m-8 1v6"/>
+        </svg>
+      </button>
+      <div class="poetry-filter-selects" id="filter-options">
+        <label class="poetry-select"><span class="filter-label" aria-hidden="true">Status</span><span class="visually-hidden">Publication status</span>
           <select id="poem-status"><option value="">All Poems</option><option>Published</option><option>Upcoming</option></select>
         </label>
-        <label class="poetry-select"><span class="visually-hidden">Theme</span>
+        <label class="poetry-select"><span class="filter-label" aria-hidden="true">Theme</span><span class="visually-hidden">Theme</span>
           <select id="theme"><option value="">All Themes</option></select>
         </label>
-        <label class="poetry-select"><span class="visually-hidden">Publication year</span>
+        <label class="poetry-select"><span class="filter-label" aria-hidden="true">Year</span><span class="visually-hidden">Publication year</span>
           <select id="publication-year"><option value="">All Years</option></select>
         </label>
       </div>
-      <label class="poetry-search"><span class="visually-hidden">Search poems by title or magazine</span><input id="poem-search" type="search" placeholder="Search poems by title or magazine"></label>
+      <label class="poetry-search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="m13 13 6 6"/></svg><span class="visually-hidden">Search poems by title or magazine</span><input id="poem-search" type="search" placeholder="Search poems by title or magazine"></label>
       <button id="clear-poem-filters" type="button">Clear filters</button>
     </div>
     <div class="poetry-layout">
       <div class="poetry-results-heading">
-        <p id="poem-count" role="status">The library hasn’t loaded yet. <a href="poetry.html">Try again</a></p>
+        <div class="result-summary">
+          <p id="poem-count" role="status">6 poems</p>
+          <button id="reset-results" type="button" aria-label="Clear search and filters" hidden>×</button>
+        </div>
         <div id="poem-sort-control" hidden>
-          <label>Sort by
-            <span class="poetry-select"><select id="poem-sort"><option value="status" selected>Status</option><option value="date">Publication Date</option><option value="title">Title</option></select></span>
+          <label><span class="sort-label">Sort by</span>
+            <span class="poetry-select"><select id="poem-sort"><option value="status" selected>Status</option><option value="date">Date</option><option value="title">Title</option></select></span>
           </label>
           <button id="flip-poem-sort" type="button" data-direction="ascending" aria-label="Switch to descending sort">
             <span aria-hidden="true">↑</span><span aria-hidden="true">↓</span>
@@ -131,20 +76,68 @@
         </div>
       </div>
       <section id="poem-results" aria-label="Poem results">
-        <ul id="poem-list"></ul>
-        <template id="poem-row-template">
-          <li>
-            <button class="poem-row" type="button" aria-controls="poem-detail" aria-expanded="false">
-              <span class="poem-title"></span>
-              <span class="poem-row-meta"><cite></cite><time></time></span>
+        <ul id="poem-list">
+          <li data-detail="{&quot;tags&quot;:[&quot;Romance&quot;,&quot;Nature&quot;],&quot;authorNote&quot;:&quot;Basically me nerding out over astronomy&quot;,&quot;dateLabel&quot;:&quot;December 2, 2026&quot;}">
+            <a class="poem-row" href="poem.html?poem=fallen-angels">
+              <span class="poem-title">Fallen Angels</span>
+              <span class="poem-row-meta"><cite>Autumn Sky Poetry DAILY</cite><time datetime="2026-12-02">Dec 2026</time></span>
               <span class="poem-row-end">
-                <span class="poem-status"></span>
+                <span class="poem-status">Published</span>
                 <span class="poem-row-chevron" aria-hidden="true"></span>
               </span>
-            </button>
+            </a>
           </li>
-        </template>
-        <noscript><p>Enable JavaScript to view the poetry library.</p></noscript>
+          <li data-detail="{&quot;tags&quot;:[&quot;Quirky&quot;],&quot;authorNote&quot;:&quot;&quot;,&quot;dateLabel&quot;:&quot;June 2027&quot;}">
+            <div class="poem-row">
+              <span class="poem-title">Well-Meaning But Questionable Advice</span>
+              <span class="poem-row-meta"><cite>foofaraw</cite><time datetime="2027-06">June 2027</time></span>
+              <span class="poem-row-end">
+                <span class="poem-status upcoming">Upcoming</span>
+                <span class="poem-row-chevron" aria-hidden="true"></span>
+              </span>
+            </div>
+          </li>
+          <li data-detail="{&quot;tags&quot;:[&quot;Quirky&quot;,&quot;Micro&quot;,&quot;Historical&quot;],&quot;authorNote&quot;:&quot;&quot;,&quot;dateLabel&quot;:&quot;March 2027&quot;}">
+            <div class="poem-row">
+              <span class="poem-title">Southern Negotiations</span>
+              <span class="poem-row-meta"><cite>Star 82 Review</cite><time datetime="2027-03">Mar 2027</time></span>
+              <span class="poem-row-end">
+                <span class="poem-status upcoming">Upcoming</span>
+                <span class="poem-row-chevron" aria-hidden="true"></span>
+              </span>
+            </div>
+          </li>
+          <li data-detail="{&quot;tags&quot;:[&quot;Nostalgia&quot;,&quot;Family&quot;],&quot;authorNote&quot;:&quot;&quot;,&quot;dateLabel&quot;:&quot;February 2027&quot;}">
+            <div class="poem-row">
+              <span class="poem-title">Jars of Nutella</span>
+              <span class="poem-row-meta"><cite>Ultramarine Literary Review</cite><time datetime="2027-02">Feb 2027</time></span>
+              <span class="poem-row-end">
+                <span class="poem-status upcoming">Upcoming</span>
+                <span class="poem-row-chevron" aria-hidden="true"></span>
+              </span>
+            </div>
+          </li>
+          <li data-detail="{&quot;tags&quot;:[&quot;Hope&quot;,&quot;Nature&quot;,&quot;Family&quot;],&quot;authorNote&quot;:&quot;&quot;,&quot;dateLabel&quot;:&quot;February 2027&quot;}">
+            <div class="poem-row">
+              <span class="poem-title">Windmills</span>
+              <span class="poem-row-meta"><cite>Ultramarine Literary Review</cite><time datetime="2027-02">Feb 2027</time></span>
+              <span class="poem-row-end">
+                <span class="poem-status upcoming">Upcoming</span>
+                <span class="poem-row-chevron" aria-hidden="true"></span>
+              </span>
+            </div>
+          </li>
+          <li data-detail="{&quot;tags&quot;:[&quot;Quirky&quot;,&quot;Micro&quot;],&quot;authorNote&quot;:&quot;&quot;,&quot;dateLabel&quot;:&quot;December 2026&quot;}">
+            <div class="poem-row">
+              <span class="poem-title">Random Rankings Pt. 1</span>
+              <span class="poem-row-meta"><cite>Plum &amp; Clove Journal</cite><time datetime="2026-12">Dec 2026</time></span>
+              <span class="poem-row-end">
+                <span class="poem-status upcoming">Upcoming</span>
+                <span class="poem-row-chevron" aria-hidden="true"></span>
+              </span>
+            </div>
+          </li>
+        </ul>
       </section>
       <section id="poem-detail" aria-labelledby="poem-detail-title" tabindex="-1" hidden>
         <h2 id="poem-detail-title"></h2>
@@ -154,10 +147,10 @@
         </p>
         <ul id="poem-themes" aria-label="Themes" hidden></ul>
         <div id="poem-note" class="poem-extra" hidden><h3>Author’s note</h3><p></p></div>
-        <div id="poem-text" class="poem-extra" hidden><h3>Poem</h3><p></p></div>
         <a id="poem-read-more" class="button" hidden>Read Poem <span aria-hidden="true">→</span></a>
       </section>
     </div>
   </main>
 </body>
 </html>
+<!-- Generated by _build/build.mjs -->

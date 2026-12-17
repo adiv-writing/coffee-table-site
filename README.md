@@ -8,7 +8,9 @@ Open `index.html` in a browser, or in this folder run `python3 -m http.server 80
 
 ## Editing the poetry library
 
-Each poem lives in its own directory under `poems/`. Edit its `poem.js` file to update the library. When adding a poem, include its script in both `poetry.html` and `poem.html` alongside the other poem scripts.
+Each poem lives in its own directory under `poems/`. Edit its `poem.js` and text files as before. From the repository root, run **`node _build/build.mjs`** after editing a poem, changing the featured selection or editing a template. Use Node.js 20 or newer. No packages or server are required.
+
+The generator updates the homepage Featured link, library, published reading pages and sitemap. Commit those outputs with their sources for GitHub Pages. Edit the HTML templates under `_build/` instead of editing generated pages directly. The homepage remains hand-authored apart from its Featured link.
 
 | Field | What to enter |
 | --- | --- |
@@ -28,15 +30,13 @@ Each poem lives in its own directory under `poems/`. Edit its `poem.js` file to 
 
 Leave optional lists as `[]` until you have content for them. For behind-the-scenes photos, put them in the poem’s `images/` folder and number them in display order, such as `1.jpg`, `2.jpg`, and `3.jpg`. An entry can look like `{ src: "images/1.jpg", alt: "A handwritten draft in a notebook", caption: "First draft" }`. Image paths are relative to the poem’s folder, and the gallery sorts numbered filenames numerically.
 
-For Fallen Angels, paste the poem as plain text into `poems/fallen-angels/poem.txt` and leave a blank line between stanzas. Preview through your local web server to load the text file. Opening the HTML through `file://` shows inline poem text if present and keeps the publication link available.
+For Fallen Angels, paste the poem as plain text into `poems/fallen-angels/poem.txt` and leave a blank line between stanzas. Rebuild to include the text in the HTML.
 
 Paste Fallen Angels’ behind-the-scenes text into `poems/fallen-angels/behind-the-scenes.txt`. Separate paragraphs with a blank line.
 
-To add a poem, copy an existing poem directory, rename it, and edit its `poem.js`. Add a matching `<script src="poems/new-poem/poem.js" defer></script>` after the other poem scripts inside the `page-assets` template in both `poetry.html` and `poem.html`. Open `poetry.html` in a browser to preview.
+To add a poem, copy a poem directory and give it a lowercase, hyphenated name. Edit its metadata and replace any copied content. Rebuild and open poetry.html to preview. Upcoming entries appear only in the library. Source files in this public repository remain publicly accessible.
 
-Published poems open a reading page when a visitor chooses Read Poem. The page uses the same poem file and shows the original publication link when available.
-
-The Featured header link opens the published poem named in `featured.js`. To feature a different poem, change `featuredPoemSlug` to its folder name.
+Fallen Angels keeps its existing poem.html?poem=fallen-angels link. Other published poems get poem-SLUG.html files. Changing a published poem back to Upcoming removes its generated reading page on the next build. Select a published folder name in featured.js before rebuilding.
 
 ## Before publishing
 

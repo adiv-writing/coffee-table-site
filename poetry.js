@@ -1,5 +1,11 @@
 const filters = document.querySelector('.poetry-filters');
 const search = document.querySelector('#poem-search');
+const toggleFilters = document.querySelector('#toggle-filters');
+const resetResults = document.querySelector('#reset-results');
+toggleFilters.addEventListener('click', () => {
+  const expanded = toggleFilters.getAttribute('aria-expanded') === 'true';
+  toggleFilters.setAttribute('aria-expanded', String(!expanded));
+});
 const publicationStatus = document.querySelector('#poem-status');
 const theme = document.querySelector('#theme');
 const year = document.querySelector('#publication-year');
@@ -19,28 +25,38 @@ const detailJournal = document.querySelector('#poem-journal');
 const detailDate = document.querySelector('#poem-date');
 const detailThemes = document.querySelector('#poem-themes');
 const detailNote = document.querySelector('#poem-note');
-const detailText = document.querySelector('#poem-text');
 const readMore = document.querySelector('#poem-read-more');
 
-const rowTemplate = document.querySelector('#poem-row-template');
-
-const poems = poemCatalog.map(poem => {
-  const item = rowTemplate.content.firstElementChild.cloneNode(true);
-  const dateLabel = formatPublicationDate(poem.publicationDate);
-  const time = item.querySelector('time');
-  const status = item.querySelector('.poem-status');
-  item.querySelector('.poem-title').textContent = poem.title;
-  item.querySelector('cite').textContent = poem.magazine;
-  time.dateTime = poem.publicationDate;
-  time.textContent = formatPublicationDate(poem.publicationDate, { compact: true });
-  status.textContent = poem.status;
-  status.classList.toggle('upcoming', poem.status === 'Upcoming');
-  return { ...poem, item, button: item.querySelector('button'), dateLabel };
+// The static link works even if enhancements fail to load.
+const poems = Array.from(list.children, item => {
+  const row = item.querySelector('.poem-row');
+  const button = document.createElement('button');
+  button.className = row.className;
+  button.type = 'button';
+  button.setAttribute('aria-controls', 'poem-detail');
+  button.setAttribute('aria-expanded', 'false');
+  button.append(...row.childNodes);
+  row.replaceWith(button);
+  return {
+    ...JSON.parse(item.dataset.detail), item, button,
+    href: row.getAttribute('href'),
+    title: button.querySelector('.poem-title').textContent,
+    status: button.querySelector('.poem-status').textContent,
+    magazine: button.querySelector('cite').textContent,
+    publicationDate: button.querySelector('time').dateTime
+  };
 });
 
 let selectedPoem = null;
 let orderedPoems = poems;
-let sortDirection = 'ascending';
+let sortDirection = libraryContext.state.order === 'desc' ? 'descending' : 'ascending';
+
+function currentFilters() {
+  return {
+    q: search.value, status: publicationStatus.value, theme: theme.value, year: year.value,
+    sort: sort.value, order: sortDirection === 'descending' ? 'desc' : ''
+  };
+}
 
 function closeDetail(restoreFocus = false) {
   if (!selectedPoem) return;
@@ -73,11 +89,8 @@ function openDetail(poem, { focus = true } = {}) {
   detailThemes.hidden = poem.tags.length === 0;
   detailNote.querySelector('p').textContent = poem.authorNote;
   detailNote.hidden = !poem.authorNote;
-  detailText.querySelector('p').textContent = poem.poem.join('\n');
-  detailText.hidden = poem.poem.length === 0;
-  const isPublished = poem.status === 'Published';
-  readMore.hidden = !isPublished;
-  if (isPublished) readMore.href = `poem.html?poem=${encodeURIComponent(poem.slug)}`;
+  readMore.hidden = !poem.href;
+  if (poem.href) readMore.href = libraryContext.url(poem.href, currentFilters());
   else readMore.removeAttribute('href');
   detail.hidden = false;
   alignDetail();
@@ -85,17 +98,19 @@ function openDetail(poem, { focus = true } = {}) {
 }
 
 function updateList() {
-  const query = search.value.trim().toLowerCase();
-  const status = compactLibrary.matches ? '' : publicationStatus.value;
-  const tag = compactLibrary.matches ? '' : theme.value;
-  const publicationYear = compactLibrary.matches ? '' : year.value;
+  const context = currentFilters();
+  for (const control of [publicationStatus, theme, year]) {
+    const label = control.parentElement.querySelector('.filter-label');
+    label.dataset.default ??= label.textContent;
+    label.textContent = control.value || label.dataset.default;
+  }
+  const url = libraryContext.url(location.href, context);
+  if (url !== location.href) history.replaceState(history.state, '', url);
+  if (selectedPoem?.href) readMore.href = libraryContext.url(selectedPoem.href, context);
   let firstMatch = null;
   let visible = 0;
   for (const poem of orderedPoems) {
-    const matches = (!status || poem.status === status)
-      && (!tag || poem.tags.includes(tag))
-      && (!publicationYear || poem.publicationDate.startsWith(publicationYear))
-      && (poem.title.toLowerCase().includes(query) || poem.magazine.toLowerCase().includes(query));
+    const matches = libraryContext.matches(poem, context);
     poem.item.hidden = !matches;
     if (matches) {
       firstMatch ??= poem;
@@ -104,7 +119,13 @@ function updateList() {
   }
 
   sortControl.hidden = visible === 0;
-  count.textContent = visible === 0 ? 'No poems match your filters.' : `${visible} ${visible === 1 ? 'poem' : 'poems'}`;
+  const filtered = Boolean(context.q || context.status || context.theme || context.year);
+  resetResults.hidden = !filtered;
+  if (compactLibrary.matches && filtered) {
+    count.textContent = visible + ' of ' + poems.length + ' poems';
+  } else {
+    count.textContent = visible === 0 ? 'No poems match your filters.' : visible + (visible === 1 ? ' poem' : ' poems');
+  }
   if (compactLibrary.matches) {
     if (selectedPoem?.item.hidden) closeDetail();
     return;
@@ -115,17 +136,11 @@ function updateList() {
 }
 
 function updateOrder() {
-  const sortKey = sort.value;
   const descending = sortDirection === 'descending';
-  const direction = descending ? -1 : 1;
   const nextDirection = descending ? 'ascending' : 'descending';
   flipSort.dataset.direction = sortDirection;
   flipSort.setAttribute('aria-label', `Switch to ${nextDirection} sort`);
-  orderedPoems = [...poems].sort((first, second) => {
-    const dateComparison = first.publicationDate.localeCompare(second.publicationDate);
-    if (sortKey === 'date') return direction * dateComparison;
-    return direction * first[sortKey].localeCompare(second[sortKey]) || -dateComparison;
-  });
+  orderedPoems = [...poems].sort(libraryContext.compare(currentFilters()));
   list.append(...orderedPoems.map(poem => poem.item));
   updateList();
 }
@@ -142,6 +157,11 @@ for (const label of availableThemes) theme.add(new Option(label));
 theme.closest('label').hidden = availableThemes.length === 0;
 const availableYears = [...new Set(poems.map(poem => poem.publicationDate.slice(0, 4)))].sort().reverse();
 for (const publicationYear of availableYears) year.add(new Option(publicationYear));
+search.value = libraryContext.state.q;
+for (const [control, key] of [[publicationStatus, 'status'], [theme, 'theme'], [year, 'year'], [sort, 'sort']]) {
+  control.value = libraryContext.state[key];
+  if (control.selectedIndex < 0) control.selectedIndex = 0;
+}
 filters.hidden = false;
 updateOrder();
 const resultsObserver = new ResizeObserver(alignDetail);
@@ -176,7 +196,9 @@ flipSort.addEventListener('click', () => {
   sortDirection = sortDirection === 'ascending' ? 'descending' : 'ascending';
   updateOrder();
 });
+resetResults.addEventListener('click', () => clearFilters.click());
 clearFilters.addEventListener('click', () => {
+  toggleFilters.setAttribute('aria-expanded', 'false');
   publicationStatus.value = '';
   theme.value = '';
   year.value = '';

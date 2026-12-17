@@ -9,82 +9,20 @@
   </script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Read a poem | Poems By Coffee Table</title>
+  <title>Fallen Angels | Poems By Coffee Table</title>
+  <meta name="description" content="Read Fallen Angels, a poem by Coffee Table published in Autumn Sky Poetry DAILY. Basically me nerding out over astronomy">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
-  <style>
-    .js-loading { background: #d1c1a9; }
-    .js-loading body { visibility: hidden; }
-    #page-loader { display: none; }
-    .js-loading #page-loader {
-      display: grid; visibility: visible; position: fixed; inset: 0; z-index: 100;
-      place-content: center; justify-items: center; background: #d1c1a9; color: #542e19;
-      font: 16px Georgia, serif; text-align: center;
-    }
-    #page-loader::before {
-      content: ""; width: 26px; height: 26px; border: 3px solid #542e1933;
-      border-top-color: currentColor; border-radius: 50%;
-      animation: spin .9s linear infinite, appear .15s .25s backwards;
-    }
-    #page-loader button { padding: 8px 18px; font: inherit; color: inherit; background: transparent; border: 1px solid; border-radius: 8px; cursor: pointer; }
-    @keyframes spin { to { transform: rotate(1turn); } }
-    @keyframes appear { from { opacity: 0; } }
-    @media (prefers-reduced-motion: reduce) {
-      #page-loader::before { content: "Loading…"; animation: none; border: 0; width: auto; }
-    }
-  </style>
-  <noscript>
-    <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="stylesheet" href="reading.css?v=2">
-  </noscript>
+  <link rel="canonical" href="https://coffeetablepoetry.com/poem.html?poem=fallen-angels">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="reading.css?v=4">
+  <script src="site-header.js" defer></script>
+  <script src="page-load.js?v=4" defer></script>
   <template id="page-assets">
-    <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="stylesheet" href="reading.css?v=2">
-    <script src="featured.js" defer></script>
-    <script src="site-header.js" defer></script>
-    <script src="poems.js" defer></script>
-    <script src="poems/fallen-angels/poem.js" defer></script>
-    <script src="poems/windmills/poem.js" defer></script>
-    <script src="poems/jars-of-nutella/poem.js" defer></script>
-    <script src="poems/well-meaning-advice/poem.js" defer></script>
-    <script src="poems/southern-negotiations/poem.js" defer></script>
-    <script src="poems/random-rankings-pt-1/poem.js" defer></script>
-    <script src="reading.js?v=2" data-entry></script>
+    <script src="library-context.js"></script>
+    <script src="reading.js?v=4" data-entry></script>
   </template>
 </head>
 <body>
-  <div id="page-loader" aria-label="Loading">
-    <div hidden><p role="status">Still loading…</p><button type="button">Retry</button></div>
-  </div>
-  <script>
-    // The loader must be able to recover even when its own script fails.
-    (() => {
-      document.documentElement.classList.add('js-loading');
-      const loader = document.getElementById('page-loader');
-      loader.messageTimer = setTimeout(() => { loader.firstElementChild.hidden = false; }, 10000);
-      let timer, attempt = 0;
-      function boot() {
-        clearTimeout(timer);
-        if (window.retryResource) return;
-        const script = document.createElement('script');
-        script.src = 'page-load.js?v=2' + (attempt ? '&retry=' + Date.now() : '');
-        timer = setTimeout(boot, 20000);
-        script.onload = () => {
-          clearTimeout(timer);
-          window.removeEventListener('online', boot);
-        };
-        script.onerror = () => {
-          if (window.retryResource) return;
-          clearTimeout(timer);
-          script.remove();
-          timer = setTimeout(boot, Math.min(15000, 1000 * 2 ** attempt++));
-        };
-        document.head.append(script);
-      }
-      loader.querySelector('button').onclick = boot;
-      window.addEventListener('online', boot);
-      boot();
-    })();
-  </script>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -93,50 +31,87 @@
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="poetry.html">Poetry</a>
-        <a href="poetry.html" data-featured>Featured</a>
+        <a href="poem.html?poem=fallen-angels" data-featured>Featured</a>
         <a class="mobile-nav-only" href="index.html#about">About</a>
         <a href="index.html#contact">Contact</a>
       </nav>
     </div>
   </header>
+  <script type="application/json" id="reading-catalog" data-current="poem.html?poem=fallen-angels">[{"url":"poem.html?poem=fallen-angels","title":"Fallen Angels","magazine":"Autumn Sky Poetry DAILY","tags":["Romance","Nature"],"publicationDate":"2026-12-02","status":"Published"}]</script>
   <main id="main" class="shell reading-page">
-    <p id="reading-status" role="status">The poem hasn’t loaded yet. <a href="">Try again</a></p>
-    <noscript><p>Enable JavaScript to open the poem page.</p></noscript>
-    <article id="reading-entry" hidden>
+    <article id="reading-entry">
       <header class="reading-heading">
         <a class="reading-back" href="poetry.html" aria-label="Back to the poetry library">
           <span aria-hidden="true">←</span><span class="reading-back-tooltip" aria-hidden="true">Back to Library</span>
         </a>
-        <h1 id="reading-title"></h1>
+        <h1 id="reading-title">Fallen Angels</h1>
         <div class="reading-publication">
-          <span class="reading-publication-item"><span>Coffee Table</span><span aria-hidden="true">|</span><time id="reading-date"></time></span>
+          <span class="reading-publication-item"><span>Coffee Table</span><span aria-hidden="true">|</span><time id="reading-date" datetime="2026-12-02">December 2, 2026</time></span>
           <span class="reading-publication-item">
             <span class="reading-magazine-divider" aria-hidden="true">|</span>
-            <cite id="reading-magazine"></cite>
-            <span id="reading-original-item" hidden>
-              <a id="reading-original" class="reading-original" target="_blank" rel="noopener" aria-describedby="reading-original-tooltip">
-                <cite id="reading-original-magazine"></cite><span aria-hidden="true">→</span>
+            <span id="reading-original-item">
+              <a id="reading-original" class="reading-original" href="https://autumnskypoetrydaily.com/2026/12/02/fallen-angels-by-coffee-table/" target="_blank" rel="noopener" aria-describedby="reading-original-tooltip">
+                <cite id="reading-original-magazine">Autumn Sky Poetry DAILY</cite><span aria-hidden="true">→</span>
               </a>
               <span id="reading-original-tooltip" role="tooltip">Read original publication</span>
             </span>
           </span>
         </div>
       </header>
-      <div id="reading-content" class="reading-content" hidden>
-        <p id="reading-text" hidden></p>
-        <img id="reading-artwork" class="reading-artwork" alt="" hidden>
+      <div id="reading-content" class="reading-content">
+        <p id="reading-text">you see them too, don’t you
+every star that was born
+in a cradle of violence
+a creation so unlikely
+some call it fate
+a convenient euphemism for chance
+
+their light lingers on
+long past their demise
+illuminating ancient worlds
+that breathe no more
+
+it really is
+the most beautiful graveyard to ever exist
+inspiring halls of paintings
+and the very first songs
+because we love to glorify death
+when it’s far away from home
+
+make no mistake
+the same mortality waves to us all
+you and me
+the ones we cherish
+but why bother with such trivialities?
+
+I once heard a story
+that every star in the sky is a fallen angel
+before an angel closes its eyes for the very last time
+it whispers its deepest desire for all of us to hear
+this final breath, this weary cloud of hope
+forged the moon and the sun
+raised the mountains from the earth
+sowed the grass beneath our feet
+poured the rivers that gave life
+to your mother and mine
+
+so here, underneath this celestial canvas
+let me admire you
+simply for existing
+and you’ll admire me
+for the same.</p>
       </div>
-      <section id="reading-behind-scenes" class="reading-behind-scenes" aria-labelledby="reading-behind-title" hidden>
+      <section id="reading-behind-scenes" class="reading-behind-scenes" aria-labelledby="reading-behind-title">
         <h2 id="reading-behind-title">Inside the Ink</h2>
-        <div id="ink-loader">
-          <span role="status" aria-label="Loading Inside the Ink"></span>
-          <button id="ink-retry" type="button" hidden>Retry</button>
-        </div>
-        <div class="reading-behind-grid" hidden>
-          <div id="reading-gallery" hidden>
+        <div class="reading-behind-grid">
+          <div id="reading-gallery">
+            <div id="ink-loader" hidden>
+              <span role="status" aria-label="Loading photographs"></span>
+              <button id="ink-retry" type="button" hidden>Retry</button>
+            </div>
             <figure>
               <div class="reading-photo-frame">
-                <img id="reading-photo" alt="">
+                <img id="reading-photo" loading="lazy" src="poems/fallen-angels/images/1.jpg" alt="An early handwritten draft of Fallen Angels on lined paper" data-caption="">
                 <button id="reading-prev" type="button" aria-label="Previous image" disabled>←</button>
                 <button id="reading-next" type="button" aria-label="Next image" disabled>→</button>
               </div>
@@ -144,17 +119,20 @@
               <figcaption id="reading-caption" hidden></figcaption>
             </figure>
           </div>
-          <div id="reading-context" hidden>
-            <div id="reading-overview"></div>
+          <div id="reading-context">
+            <div id="reading-overview"><p>After attending several astronomy events in New York City, I came down with a serious case of the space bug. I started tearing through books/lectures on black holes, stars, and other topics like quantum mechanics. If you ask me what I learned, the answer is not a thing. As the saying goes, &quot;If you think you understand quantum mechanics, you don't understand quantum mechanics.&quot;</p>
+<p>However, this never bothered me. If anything, I feel inspired by the unknowability of our universe. I feel lucky to belong to this chaotic realm that's beyond our comprehension, and I hope, after reading this poem, you do too.</p>
+<p>Unfortunately, I lost most of my previous drafts (my last spring cleaning may have gotten out of hand). I have just this one scrap of paper.</p></div>
           </div>
         </div>
       </section>
       <nav class="reading-pagination" aria-label="Poems by publication date">
         <a id="previous-poem" aria-label="Previous poem" role="link" aria-disabled="true">‹</a>
-        <span id="poem-position"></span>
+        <span id="poem-position">1/1</span>
         <a id="next-poem" aria-label="Next poem" role="link" aria-disabled="true">›</a>
       </nav>
     </article>
   </main>
 </body>
 </html>
+<!-- Generated by _build/build.mjs -->

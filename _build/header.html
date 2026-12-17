@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"{{documentClass}}>
+<head>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TMTL2DRT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{title}} | Poems By Coffee Table</title>
+  <meta name="description" content="{{description}}">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="{{style}}.css?v=4">
+  <script src="site-header.js" defer></script>
+  <script src="page-load.js?v=4" defer></script>
+  <template id="page-assets">
+    <script src="library-context.js"></script>
+    <script src="{{style}}.js?v=4" data-entry></script>
+  </template>
+</head>
+<body{{bodyClass}}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="index.html" aria-label="Coffee Table home">coffee<span class="mark-dot">&#183;</span>table</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-nav" aria-expanded="false"><span aria-hidden="true"></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="poetry.html"{{current}}>Poetry</a>
+        <a href="{{featured}}" data-featured>Featured</a>
+        <a class="mobile-nav-only" href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>

@@ -1,8 +1,7 @@
 (() => {
   if (window.retryResource) return;
   const loader = document.getElementById('page-loader');
-  if (!loader) return;
-  const retryButton = loader.querySelector('button');
+  const retryButton = loader?.querySelector('button');
   const waiting = new Set();
 
   function retryNow() {
@@ -29,7 +28,7 @@
     }
   }
   window.retryResource = retryResource;
-  retryButton.onclick = () => {
+  if (retryButton) retryButton.onclick = () => {
     if (waiting.size) retryNow();
     else location.reload();
   };
@@ -112,19 +111,19 @@
 
   async function start() {
     const assets = document.getElementById('page-assets').content;
+    // Reading and library pages are visible before enhancement scripts arrive.
+    if (!loader) {
+      await loadAsset(assets.querySelector('script:not([data-entry])'));
+      await loadAsset(assets.querySelector('script[data-entry]'));
+      return;
+    }
     const scripts = [...assets.querySelectorAll('script:not([data-optional], [data-entry])')];
     const entry = assets.querySelector('script[data-entry]');
     const styles = Promise.all([...assets.querySelectorAll('link')].map(loadAsset));
     const fonts = styles.then(loadFonts);
     const images = Promise.all([...document.querySelectorAll('.coffee-drawing img')].map(loadImage));
 
-    // Register the catalogue before individual poems, then run the page's entry script.
-    const catalogue = scripts.find(script => script.getAttribute('src') === 'poems.js');
-    const registered = catalogue ? loadAsset(catalogue) : Promise.resolve();
-    await Promise.all([styles, registered, ...scripts.filter(script => script !== catalogue).map(async script => {
-      if (script.getAttribute('src').startsWith('poems/')) await registered;
-      await loadAsset(script);
-    })]);
+    await Promise.all([styles, ...scripts.map(loadAsset)]);
     await loadAsset(entry);
     await Promise.all([fonts, images, window.pageContentReady]);
     document.documentElement.classList.remove('js-loading');
