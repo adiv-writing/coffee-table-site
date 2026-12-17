@@ -5,11 +5,62 @@
   const step = definition.steps[index];
   const q = selector => document.querySelector(selector);
   const assert = (ok, message) => { if (!ok) throw Error(message); };
+  // Every iframe uses the same origin. Namespace persisted data per test.
+  const storage = {
+    get: Storage.prototype.getItem,
+    set: Storage.prototype.setItem,
+    remove: Storage.prototype.removeItem
+  };
+  for (const [method, original] of [['getItem', storage.get], ['setItem', storage.set], ['removeItem', storage.remove]]) {
+    Storage.prototype[method] = function(key, ...args) {
+      return original.call(this, 'test:' + name + ':' + key, ...args);
+    };
+  }
   const report = message => parent.postMessage(name + ' ' + step.name + ' ' + message, '*');
   window.addEventListener('error', e => report('FAIL ' + e.message));
   window.addEventListener('unhandledrejection', e => report('FAIL ' + String(e.reason)));
   const api = {
     q, assert,
+    rect(selector) { return q(selector).getBoundingClientRect(); },
+    style(selector, pseudo) { return getComputedStyle(q(selector), pseudo); },
+    type(value) {
+      q('#poem-search').value = value;
+      q('#poem-search').dispatchEvent(new Event('input', {bubbles: true}));
+    },
+    key(selector, key) {
+      q(selector).dispatchEvent(new KeyboardEvent('keydown', {key, bubbles: true, cancelable: true}));
+    },
+    tap(selector, pointerType = 'mouse') {
+      const element = typeof selector === 'string' ? q(selector) : selector;
+      assert(element, 'Missing tap target: ' + selector);
+      const down = new PointerEvent('pointerdown', {bubbles:true, cancelable:true, pointerType, button:0, clientX:10, clientY:10});
+      element.dispatchEvent(down);
+      if (!down.defaultPrevented && element.matches('input, button')) element.focus({preventScroll:true});
+      element.dispatchEvent(new PointerEvent('pointerup', {bubbles:true, cancelable:true, pointerType, button:0, clientX:10, clientY:10}));
+      element.click();
+    },
+    filterTrigger(id) { return q('#' + id).parentElement.querySelector('.filter-label'); },
+    filterOption(id, value) {
+      return [...q('#' + id).parentElement.querySelectorAll('[role="menuitemcheckbox"]')]
+        .find(option => option.dataset.value === value);
+    },
+    toggleFilter(id, value) {
+      const trigger = api.filterTrigger(id);
+      if (trigger.getAttribute('aria-expanded') !== 'true') api.tap(trigger);
+      api.tap(api.filterOption(id, value));
+    },
+    filterValues(id) { return [...q('#' + id).selectedOptions].map(option => option.value).filter(Boolean); },
+    seedHistory(values) { localStorage.setItem('coffee-table-poetry-search-history', JSON.stringify(values)); },
+    savedHistory() { return JSON.parse(localStorage.getItem('coffee-table-poetry-search-history') || '[]'); },
+    corruptHistory() { localStorage.setItem('coffee-table-poetry-search-history', '{invalid JSON'); },
+    denyStorage() {
+      Storage.prototype.getItem = () => { throw new DOMException('Storage unavailable', 'SecurityError'); };
+      Storage.prototype.setItem = () => { throw new DOMException('Storage unavailable', 'SecurityError'); };
+    },
+    reload() {
+      location.hash = name + '~' + (index + 1);
+      location.reload();
+    },
     expectHome() {
       const image = q('.coffee-drawing img');
       assert(image.complete && image.naturalWidth > 0, 'Homepage image did not render');
@@ -99,10 +150,11 @@
       if(innerWidth >= 1100) {
         const r=s=>q(s).getBoundingClientRect();
         const center=s=>r(s).top+r(s).height/2;
-        assert(r('.result-count-slot').left > r('#publication-year').right, 'Count must follow Year');
+        assert(r('.result-count-slot').left > q('#publication-year').parentElement.getBoundingClientRect().right, 'Count must follow Year');
         assert(r('#poem-sort-control').left > r('.result-count-slot').right, 'Sort must follow count');
-        assert(Math.abs(center('.result-count-slot')-center('#publication-year'))<1,'Count is not on filter row');
-        assert(Math.abs(center('#poem-sort-control')-center('#publication-year'))<1,'Sort is not on filter row');
+        const yearBox = q('#publication-year').parentElement.getBoundingClientRect();
+        assert(Math.abs(center('.result-count-slot')-(yearBox.top+yearBox.height/2))<1,'Count is not on filter row');
+        assert(Math.abs(center('#poem-sort-control')-(yearBox.top+yearBox.height/2))<1,'Sort is not on filter row');
       }
       if(innerWidth > 750) {
         const r = selector => q(selector).getBoundingClientRect();
@@ -136,6 +188,7 @@
     expectResetAndEmpty() {
       api.click('#reset-results');
       assert(q('#poem-count').textContent==='5 poems','Reset failed');
+      api.type('Fallen');
       const top=q('#poem-count').getBoundingClientRect().top;
       const search=q('#poem-search');search.value='unmatched title';search.dispatchEvent(new Event('input'));
       assert(q('#poem-sort-control').hidden,'Empty results show sort');
@@ -144,6 +197,7 @@
     failFirstAssets() {
       const original=Comment.prototype.before, seen=new Set();
       Comment.prototype.before=function(node){
+        if (!node.src && !node.href) return original.call(this,node);
         const path=(node.src||node.href).split('?')[0];
         if(!seen.has(path)){seen.add(path);if(node.src)node.src='missing.js';else node.href='missing.css'}
         return original.call(this,node);
@@ -176,6 +230,10 @@
     if(plan.loading) setTimeout(()=>api.expectLoading(),400);
     if(plan.retry) setTimeout(()=>api.retry(),11000);
     setTimeout(async ()=>{
+      const readyDeadline = performance.now() + 15000;
+      while (q('#page-loader') && performance.now() < readyDeadline) {
+        await new Promise(resolve => setTimeout(resolve, 100));
+      }
       assert(!q('#page-loader') && getComputedStyle(q('main')).visibility==='visible','Page failed to recover');
       await step.run(api);
       report(index===definition.steps.length-1?'PASS complete':'PASS');

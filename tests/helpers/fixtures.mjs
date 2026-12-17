@@ -78,7 +78,7 @@ for (const file of fs.readdirSync(dir).filter(name => name.endsWith('.html'))) {
 }
 const frames = [];
 for (const {name, width, start = 'poetry.html'} of journeys) {
-  frames.push('<iframe width="' + width + '" height="1100" src="/case/' + name + '/' + start + '#' + name + '~0"></iframe>');
+  frames.push('<iframe style="position:fixed;top:0;left:0" width="' + width + '" height="1100" src="/case/' + name + '/' + start + '#' + name + '~0"></iframe>');
 }
 write('suite.html', '<body><script>onmessage=e=>document.body.append(Object.assign(document.createElement("pre"),{textContent:e.data}))</script>' + frames.join(''));
 export default dir;
