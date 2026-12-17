@@ -17,6 +17,13 @@ const results = document.querySelector('#poem-results');
 const library = document.querySelector('.poetry-library');
 const layout = document.querySelector('.poetry-layout');
 const compactLibrary = matchMedia('(max-width: 750px)');
+const clearTooltip = document.querySelector('#clear-filter-tooltip');
+function updateClearTooltip() {
+  clearTooltip.hidden = compactLibrary.matches;
+  if (compactLibrary.matches) resetResults.removeAttribute('aria-describedby');
+  else resetResults.setAttribute('aria-describedby', clearTooltip.id);
+}
+updateClearTooltip();
 const count = document.querySelector('#poem-count');
 const detail = document.querySelector('#poem-detail');
 const detailTitle = document.querySelector('#poem-detail-title');
@@ -185,6 +192,7 @@ resultsObserver.observe(list);
 resultsObserver.observe(sortControl.parentElement);
 filters.addEventListener('change', updateList);
 compactLibrary.addEventListener('change', () => {
+  updateClearTooltip();
   closeDetail();
   layout.append(detail);
   updateList();

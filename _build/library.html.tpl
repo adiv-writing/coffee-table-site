@@ -24,7 +24,7 @@
         <div class="result-summary">
           <p id="poem-count" role="status">{{count}}</p>
           <button id="reset-results" type="button" aria-label="Clear search and filters" aria-describedby="clear-filter-tooltip" hidden>×</button>
-          <span id="clear-filter-tooltip" class="clear-filter-tooltip" role="tooltip">Clear filters</span>
+          <span id="clear-filter-tooltip" class="clear-filter-tooltip" role="tooltip" hidden>Clear filters</span>
         </div>
         </div>
         <div id="poem-sort-control" hidden>
