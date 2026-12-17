@@ -191,6 +191,9 @@
 #poem-note { margin-top: var(--poem-detail-gap); padding-top: var(--poem-detail-gap); border-top-color: var(--poetry-control-line); }
 #poem-note p { margin: 0; text-indent: -1px; }
 .poetry-page :is(button, input, select):focus-visible { outline: 2px solid var(--poetry-accent); outline-offset: 2px; }
+#flip-poem-sort { -webkit-tap-highlight-color: transparent; }
+#flip-poem-sort:focus-visible { outline: none; }
+#flip-poem-sort:focus-visible:not(.pointer-focus) { box-shadow: 0 0 8px #542e1970; }
 .poetry-select select { -webkit-tap-highlight-color: transparent; }
 .poetry-select select:focus { outline: none; box-shadow: none; }
 .poetry-select option:is(:checked, :hover, :focus, :active),
@@ -440,9 +443,6 @@
     transform: translateY(-2px);
   }
   .poetry-search input::placeholder { font-size: var(--control-text); }
-  #flip-poem-sort { -webkit-tap-highlight-color: transparent; }
-  #flip-poem-sort:active,
-  #flip-poem-sort:focus-visible { outline: none; background: #bea98f; }
   #poem-sort-control {
     grid-column: 1 / -1;
     flex-wrap: nowrap;

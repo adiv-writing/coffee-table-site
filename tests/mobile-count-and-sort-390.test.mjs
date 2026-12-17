@@ -25,6 +25,7 @@ export default {
       api.assert(api.rect('#poem-sort').width===size.width && api.rect('#poem-sort').height===size.height,'Sort button resized for '+value);
       api.assert(api.q('#poem-sort').scrollWidth<=api.q('#poem-sort').clientWidth,'Sort text clipped');
     }
+    api.expectSortToggleStyle();
     const border=api.style('#flip-poem-sort').borderWidth;
     api.tap('#flip-poem-sort');
     api.assert(api.q('#flip-poem-sort').dataset.direction==='descending','Sort direction did not change');

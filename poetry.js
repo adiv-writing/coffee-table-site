@@ -349,6 +349,9 @@ library.addEventListener('focusin', keepLibraryScrollRange);
 library.addEventListener('focusout', event => {
   if (!library.contains(event.relatedTarget)) layout.style.removeProperty('min-block-size');
 });
+// Programmatic focus can retain keyboard focus styling on the first pointer press.
+flipSort.addEventListener('pointerdown', () => flipSort.classList.add('pointer-focus'));
+flipSort.addEventListener('blur', () => flipSort.classList.remove('pointer-focus'));
 library.addEventListener('pointerdown', event => {
   const control = event.target.closest('button, select');
   if (!control || event.button !== 0) return;

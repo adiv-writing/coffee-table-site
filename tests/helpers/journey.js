@@ -61,6 +61,25 @@
       location.hash = name + '~' + (index + 1);
       location.reload();
     },
+    expectSortToggleStyle() {
+      const selector = '#flip-poem-sort';
+      const toggle = q(selector);
+      const initial = getComputedStyle(toggle);
+      const fill = initial.backgroundColor;
+      const border = initial.border;
+      const direction = toggle.dataset.direction;
+      assert(fill !== 'rgba(0, 0, 0, 0)', 'Sort toggle has no fill');
+      for (const attempt of ['first', 'repeat']) {
+        api.tap(selector, innerWidth <= 750 ? 'touch' : 'mouse');
+        const current = getComputedStyle(toggle);
+        assert(current.backgroundColor === fill, 'Sort toggle changed fill on ' + attempt + ' tap');
+        assert(current.border === border && current.outlineStyle === 'none' && current.boxShadow === 'none',
+          'Sort toggle added a border on ' + attempt + ' tap');
+        assert(api.style('#flip-poem-sort span').textDecorationLine === 'none', 'Sort arrow underlined');
+        assert((toggle.dataset.direction !== direction) === (attempt === 'first'), 'Unexpected sort direction');
+        toggle.blur();
+      }
+    },
     expectHome() {
       const image = q('.coffee-drawing img');
       assert(image.complete && image.naturalWidth > 0, 'Homepage image did not render');
@@ -81,6 +100,12 @@
       }
     },
     expectFeatured() {
+      const subscribe = q('.reading-behind-scenes + .reading-subscribe');
+      assert(subscribe?.getAttribute('href') === 'index.html#subscribe', 'Missing poem signup link');
+      const box = subscribe.getBoundingClientRect();
+      const parentBox = subscribe.parentElement.getBoundingClientRect();
+      assert(innerWidth <= 750 ? Math.abs(box.left + box.right - parentBox.left - parentBox.right) < 2
+        : Math.abs(box.right - parentBox.right) < 1, 'Poem signup alignment');
       assert(q('h1').textContent === 'Fallen Angels', 'Featured link opened the wrong poem');
       assert(q('#reading-text').textContent.includes('Line one'), 'Featured poem text missing');
       assert(q('#poem-position').textContent === '3/4', 'Direct reading order is wrong');

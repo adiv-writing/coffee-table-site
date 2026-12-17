@@ -7,6 +7,7 @@ export default {
     {name: 'stable-count-and-sorting', run(api) {
       api.expectLayout();
       api.expectStableToolbar();
+      api.expectSortToggleStyle();
     }}
   ]
 };

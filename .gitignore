@@ -1,4 +1,5 @@
 .idea/
+/docs/
 .local-tools/
 .*-browser/
 .preview-*/

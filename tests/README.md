@@ -21,6 +21,12 @@ and saved searches do not affect other tests. Tests disable analytics and never
 edit the real catalog. Frames share the same viewport position so that lazy-image
 visibility checks do not depend on other journeys scrolling the parent page.
 
+The homepage form tests simulate Kit and Web3Forms responses and clipboard
+writes. They check validation, verification links, duplicate submissions,
+feedback spacing and field retention without sending email or changing your
+clipboard. Separate tests open the pending and confirmed subscription URLs.
+The featured poem journeys also check the subscription link and its alignment.
+
 ## Test files
 
 Each *.test.mjs file in tests/ is an executable test. Open one to see its
