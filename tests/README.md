@@ -9,6 +9,10 @@ Set BROWSER_BIN to the browser executable if automatic detection fails.
 This workspace also has a portable Node runtime in the ignored tools folder.
 The complete command has been verified using it.
 
+# Run tests
+
+Open PowerShell terminal and run the following:
+
     .\.local-tools\node-v22.16.0-win-x64\node.exe tests/helpers/run.mjs
 
 The runner starts a temporary HTTP server on localhost and stops it afterward.
