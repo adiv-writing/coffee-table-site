@@ -2,7 +2,10 @@
     <h1>Welcome to the Library</h1>
     <p class="poetry-intro">Published poems can be read here.</p>
     <div class="poetry-filters" hidden>
-      <label class="poetry-search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="m13 13 6 6"/></svg><span class="visually-hidden">Search poems by title or magazine</span><input id="poem-search" type="search" placeholder="Search poems by title or magazine"></label>
+      <div class="poetry-search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="m13 13 6 6"/></svg><label class="visually-hidden" for="poem-search">Search poems by title or magazine</label><input id="poem-search" type="search" autocomplete="off" role="combobox" aria-autocomplete="list" aria-controls="search-history" aria-expanded="false" placeholder="Search poems by title or magazine">
+        <button id="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+        <ul id="search-history" role="listbox" aria-label="Recent searches" hidden></ul>
+      </div>
       <button id="toggle-filters" aria-label="Filters" type="button" aria-expanded="false" aria-controls="filter-options">
         <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M1 3h18M1 10h18M1 17h18M6 0v6m8 1v6m-8 1v6"/>

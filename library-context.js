@@ -4,9 +4,9 @@ const libraryContext = (() => {
   const params = new URLSearchParams(location.search);
   const state = {
     q: params.get('q') || '',
-    status: params.get('status') || '',
-    theme: params.get('theme') || '',
-    year: params.get('year') || '',
+    status: params.getAll('status').filter(Boolean),
+    theme: params.getAll('theme').filter(Boolean),
+    year: params.getAll('year').filter(Boolean),
     sort: params.get('sort') || '',
     order: params.get('order') || ''
   };
@@ -16,17 +16,18 @@ const libraryContext = (() => {
     const target = new URL(path, location.href);
     for (const key of keys) {
       const value = context[key];
-      if (!value || (key === 'sort' && value === 'status')) target.searchParams.delete(key);
-      else target.searchParams.set(key, value);
+      target.searchParams.delete(key);
+      if (Array.isArray(value)) value.forEach(item => target.searchParams.append(key, item));
+      else if (value && !(key === 'sort' && value === 'status')) target.searchParams.set(key, value);
     }
     return target.href;
   }
 
   function matches(poem, {q, status, theme, year}) {
     const query = q.trim().toLowerCase();
-    return (!status || poem.status === status)
-      && (!theme || poem.tags.includes(theme))
-      && (!year || poem.publicationDate.startsWith(year))
+    return (!status.length || status.includes(poem.status))
+      && (!theme.length || theme.some(tag => poem.tags.includes(tag)))
+      && (!year.length || year.some(value => poem.publicationDate.startsWith(value)))
       && (poem.title.toLowerCase().includes(query) || poem.magazine.toLowerCase().includes(query));
   }
 
