@@ -46,7 +46,8 @@
     }
   </script>
   <script>
-    if (performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+    const navigation = /** @type {PerformanceNavigationTiming} */ (performance.getEntriesByType('navigation')[0]);
+    if (navigation?.type === 'reload') {
       const previousRestoration = history.scrollRestoration;
       history.scrollRestoration = 'manual';
       if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
@@ -59,8 +60,10 @@
       }, {once:true});
     }
   </script>
+  <!-- loader-style -->
   <style>
-    .js-loading { background: #d1c1a9; }
+    /* noinspection CssUnusedSymbol */
+    html.js-loading { background: #d1c1a9; }
     .js-loading body { visibility: hidden; }
     #page-loader { display: none; }
     .js-loading #page-loader {
@@ -80,6 +83,7 @@
       #page-loader::before { content: "Loading…"; animation: none; border: 0; width: auto; }
     }
   </style>
+  <!-- /loader-style -->
   <noscript>
     <link rel="stylesheet" href="styles.css?v=2" />
   </noscript>
@@ -93,6 +97,7 @@
   </template>
 </head>
 <body>
+  <!-- loader-boot -->
   <div id="page-loader" aria-label="Loading">
     <div hidden><p role="status">Still loading…</p><button type="button">Retry</button></div>
   </div>
@@ -126,6 +131,7 @@
       boot();
     })();
   </script>
+  <!-- /loader-boot -->
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
@@ -178,8 +184,8 @@
         <div class="about-copy">
           <p>To my dearest reader:</p>
           <p>Whenever someone asks me what I write about, I struggle to find an answer.</p>
-          <p>Sometimes, I just like the way certain words weave together. Sometimes, I want to create something that my future grandchildren would be proud of. Sometimes, I move my pen simply because I don't know who I'd be if I stopped.</p>
-          <p>I hope, through all my moods and phases, I've managed to create something you can appreciate.</p>
+          <p>Sometimes, I like the way certain words weave together. Sometimes, I want to create something my future grandchildren would be proud of. Sometimes, I move my pen simply because I don't know who I'd be if I stopped.</p>
+          <p>I hope, through all my moods and phases, I've managed to create something you appreciate.</p>
           <p>– CT</p>
           <p>P.S. A little bit about me? Let's see. I'm a songwriter/poet from Brooklyn, NY, who loves 90s R&amp;B music, pointillist landscape paintings, and learning about outer space.</p>
         </div>
@@ -195,7 +201,7 @@
             <input type="hidden" name="subject" value="New message for Coffee Table" />
             <input type="hidden" name="from_name" value="Coffee Table website" />
             <input type="hidden" name="redirect" value="https://web3forms.com/success" />
-            <input type="checkbox" name="botcheck" class="contact-honeypot" tabindex="-1" aria-hidden="true" />
+            <input type="checkbox" name="botcheck" aria-label="Leave this field unchecked" class="contact-honeypot" tabindex="-1" aria-hidden="true" />
             <div class="contact-fields">
               <label for="contact-name">Name<input id="contact-name" name="name" type="text" autocomplete="name" required /></label>
               <label for="contact-email">Email<input id="contact-email" name="email" type="email" autocomplete="email" required /></label>

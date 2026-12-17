@@ -1,4 +1,4 @@
-document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent = String(new Date().getFullYear());
 
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const writingScene = document.querySelector('.handwriting-scene');

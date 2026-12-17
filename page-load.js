@@ -38,7 +38,7 @@
 
   function resourceURL(path, attempt) {
     const url = new URL(path, document.baseURI);
-    if (attempt) url.searchParams.set('retry', Date.now());
+    if (attempt) url.searchParams.set('retry', String(Date.now()));
     return url.href;
   }
 
@@ -111,12 +111,6 @@
 
   async function start() {
     const assets = document.getElementById('page-assets').content;
-    // Reading and library pages are visible before enhancement scripts arrive.
-    if (!loader) {
-      await loadAsset(assets.querySelector('script:not([data-entry])'));
-      await loadAsset(assets.querySelector('script[data-entry]'));
-      return;
-    }
     const scripts = [...assets.querySelectorAll('script:not([data-optional], [data-entry])')];
     const entry = assets.querySelector('script[data-entry]');
     const styles = Promise.all([...assets.querySelectorAll('link')].map(loadAsset));
@@ -125,7 +119,14 @@
 
     await Promise.all([styles, ...scripts.map(loadAsset)]);
     await loadAsset(entry);
-    await Promise.all([fonts, images, window.pageContentReady]);
+    await fonts;
+    await images;
+    // A loaded script can still fail during initialization. Keep Retry available.
+    if ((document.body.classList.contains('poetry-page') && !window.libraryReady) ||
+        (document.getElementById('reading-catalog') && !window.readingNavigationReady)) {
+      loader.firstElementChild.hidden = false;
+      return;
+    }
     document.documentElement.classList.remove('js-loading');
     clearTimeout(loader.messageTimer);
     loader.remove();
@@ -137,9 +138,15 @@
     }
   }
 
+  const startWithRecovery = () => {
+    start().catch(error => {
+      console.error('Unable to initialize the page', error);
+      loader.firstElementChild.hidden = false;
+    });
+  };
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', start, { once: true });
+    document.addEventListener('DOMContentLoaded', startWithRecovery, { once: true });
   } else {
-    start();
+    startWithRecovery();
   }
 })();

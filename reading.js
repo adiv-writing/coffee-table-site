@@ -20,7 +20,8 @@ function applyReadingContext() {
     }
   }
 }
-if (typeof libraryContext !== 'undefined') applyReadingContext();
+applyReadingContext();
+window.readingNavigationReady = true;
 
 // The text and first photo work without JavaScript. Enhance only the gallery.
 const gallery = document.querySelector('#reading-gallery');

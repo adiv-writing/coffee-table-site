@@ -2,7 +2,14 @@
 const libraryContext = (() => {
   const keys = ['q', 'status', 'theme', 'year', 'sort', 'order'];
   const params = new URLSearchParams(location.search);
-  const state = Object.fromEntries(keys.map(key => [key, params.get(key) || '']));
+  const state = {
+    q: params.get('q') || '',
+    status: params.get('status') || '',
+    theme: params.get('theme') || '',
+    year: params.get('year') || '',
+    sort: params.get('sort') || '',
+    order: params.get('order') || ''
+  };
   if (!['status', 'date', 'title'].includes(state.sort)) state.sort = 'status';
 
   function url(path, context) {

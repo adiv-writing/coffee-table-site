@@ -12,7 +12,6 @@ const year = document.querySelector('#publication-year');
 const sortControl = document.querySelector('#poem-sort-control');
 const sort = document.querySelector('#poem-sort');
 const flipSort = document.querySelector('#flip-poem-sort');
-const clearFilters = document.querySelector('#clear-poem-filters');
 const list = document.querySelector('#poem-list');
 const results = document.querySelector('#poem-results');
 const library = document.querySelector('.poetry-library');
@@ -27,7 +26,21 @@ const detailThemes = document.querySelector('#poem-themes');
 const detailNote = document.querySelector('#poem-note');
 const readMore = document.querySelector('#poem-read-more');
 
+/**
+ * @typedef {Object} LibraryPoem
+ * @property {string[]} tags
+ * @property {string} authorNote
+ * @property {string} dateLabel
+ * @property {HTMLElement} item
+ * @property {HTMLButtonElement} button
+ * @property {?string} href
+ * @property {string} title
+ * @property {string} status
+ * @property {string} magazine
+ * @property {string} publicationDate
+ */
 // The static link works even if enhancements fail to load.
+/** @type {LibraryPoem[]} */
 const poems = Array.from(list.children, item => {
   const row = item.querySelector('.poem-row');
   const button = document.createElement('button');
@@ -37,16 +50,22 @@ const poems = Array.from(list.children, item => {
   button.setAttribute('aria-expanded', 'false');
   button.append(...row.childNodes);
   row.replaceWith(button);
+  /** @type {{tags: string[], authorNote: string, dateLabel: string}} */
+  const metadata = JSON.parse(item.dataset.detail);
   return {
-    ...JSON.parse(item.dataset.detail), item, button,
+    tags: metadata.tags,
+    authorNote: metadata.authorNote,
+    dateLabel: metadata.dateLabel,
+    item, button,
     href: row.getAttribute('href'),
-    title: button.querySelector('.poem-title').textContent,
-    status: button.querySelector('.poem-status').textContent,
-    magazine: button.querySelector('cite').textContent,
+    title: button.querySelector('.poem-title').textContent || '',
+    status: button.querySelector('.poem-status').textContent || '',
+    magazine: button.querySelector('cite').textContent || '',
     publicationDate: button.querySelector('time').dateTime
   };
 });
 
+/** @type {?LibraryPoem} */
 let selectedPoem = null;
 let orderedPoems = poems;
 let sortDirection = libraryContext.state.order === 'desc' ? 'descending' : 'ascending';
@@ -83,7 +102,7 @@ function openDetail(poem, { focus = true } = {}) {
   detailDate.textContent = poem.dateLabel;
   detailThemes.replaceChildren(...poem.tags.map(label => {
     const tag = document.createElement('li');
-    tag.textContent = label;
+    tag.textContent = String(label);
     return tag;
   }));
   detailThemes.hidden = poem.tags.length === 0;
@@ -107,21 +126,18 @@ function updateList() {
   const url = libraryContext.url(location.href, context);
   if (url !== location.href) history.replaceState(history.state, '', url);
   if (selectedPoem?.href) readMore.href = libraryContext.url(selectedPoem.href, context);
-  let firstMatch = null;
-  let visible = 0;
+  const matchingPoems = orderedPoems.filter(poem => libraryContext.matches(poem, context));
+  const firstMatch = matchingPoems[0];
+  const visible = matchingPoems.length;
+  const matchingSet = new Set(matchingPoems);
   for (const poem of orderedPoems) {
-    const matches = libraryContext.matches(poem, context);
-    poem.item.hidden = !matches;
-    if (matches) {
-      firstMatch ??= poem;
-      visible += 1;
-    }
+    poem.item.hidden = !matchingSet.has(poem);
   }
 
   sortControl.hidden = visible === 0;
   const filtered = Boolean(context.q || context.status || context.theme || context.year);
   resetResults.hidden = !filtered;
-  if (compactLibrary.matches && filtered) {
+  if (filtered) {
     count.textContent = visible + ' of ' + poems.length + ' poems';
   } else {
     count.textContent = visible === 0 ? 'No poems match your filters.' : visible + (visible === 1 ? ' poem' : ' poems');
@@ -196,8 +212,7 @@ flipSort.addEventListener('click', () => {
   sortDirection = sortDirection === 'ascending' ? 'descending' : 'ascending';
   updateOrder();
 });
-resetResults.addEventListener('click', () => clearFilters.click());
-clearFilters.addEventListener('click', () => {
+resetResults.addEventListener('click', () => {
   toggleFilters.setAttribute('aria-expanded', 'false');
   publicationStatus.value = '';
   theme.value = '';
@@ -208,3 +223,5 @@ clearFilters.addEventListener('click', () => {
 detail.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeDetail(true);
 });
+
+window.libraryReady = true;

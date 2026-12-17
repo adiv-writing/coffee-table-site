@@ -1,3 +1,5 @@
+// The static generator provides registerPoem when evaluating this data file.
+/* global registerPoem */
 registerPoem({
   title: "Southern Negotiations",
   publicationDate: "2027-03",

@@ -1,3 +1,4 @@
+/* Fractional dimensions preserve the existing typography and illustration sizing. */
 .poetry-document { scrollbar-gutter: stable; }
 
 .poetry-page {
@@ -16,11 +17,23 @@
 
 .poetry-library { color: var(--poetry-ink); font-family: 'Playfair Display', Georgia, serif; padding-top: clamp(16px, 3vw, 30px); padding-bottom: clamp(28px, 6vw, 64px); }
 .poetry-library h1 { margin: 0; text-align: center; font-size: clamp(32px, 6vw, 64px); font-style: italic; font-weight: 500; line-height: 1.15; }
-.poetry-intro { margin: 8px 0 clamp(20px, 4vw, 36px); text-align: center; }
-.poetry-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+.poetry-intro {
+  --intro-gap: clamp(20px, 4vw, 36px);
+  position: relative;
+  margin: 8px 0 var(--intro-gap);
+  text-align: center;
+}
+.poetry-intro::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  bottom: calc(var(--intro-gap) / -2);
+  border-bottom: 1px solid var(--poetry-control-line);
+}
+.poetry-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; justify-content: center; }
 .poetry-filter-selects { display: contents; }
-#reset-results, #toggle-filters, .poetry-search svg, .filter-label { display: none; }
-.poetry-filters select, .poetry-search input, #clear-poem-filters {
+#toggle-filters { display: none; }
+.poetry-filters select, .poetry-search input {
   display: block;
   padding: 8px 14px;
   border: 1px solid var(--poetry-control-line);
@@ -50,8 +63,8 @@
   transform: translateY(-50%);
   pointer-events: none;
 }
-.poetry-search { flex: 1 1 180px; }
-.poetry-search input { width: 100%; }
+.poetry-search { position: relative; flex: 1 1 180px; }
+.poetry-search input { width: 100%; padding-left: 36px; }
 .poetry-search input::-webkit-search-cancel-button {
   -webkit-appearance: none;
   width: 16px;
@@ -63,11 +76,9 @@
 .poetry-search input::placeholder { color: #514035; opacity: 1; }
 
 .poetry-layout { --poem-column-gap: 24px; --poem-panel-gap: 8px; overflow-anchor: none; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); column-gap: var(--poem-column-gap); align-items: start; align-content: start; }
-.poetry-results-heading { grid-column: 1; grid-row: 1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 10px 14px; }
-#poem-results { grid-column: 1; grid-row: 2; }
+.poetry-results-heading { grid-column: 1 / -1; grid-row: 1; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--poetry-control-line); margin-bottom: 16px; }
+#poem-results { grid-column: 1; grid-row: 1; }
 .poetry-results-heading p { margin: 0; font-size: 20px; }
-#clear-poem-filters { cursor: pointer; }
-#clear-poem-filters:hover { border-color: var(--poetry-accent); }
 #poem-sort-control { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 #poem-sort-control > label:first-child { display: inline-flex; align-items: center; gap: 8px; }
 #poem-sort-control select { font: inherit; line-height: 1.45; color: inherit; border: 1px solid var(--poetry-control-line); border-radius: 8px; padding-block: 6px; min-block-size: 38px; background: var(--poetry-surface); }
@@ -113,7 +124,7 @@
   --poem-detail-gap: 16px;
   --poem-detail-offset: 0px;
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 1;
   margin-block-start: var(--poem-detail-offset);
   position: relative;
   padding: clamp(18px, 3vw, 32px);
@@ -173,7 +184,66 @@
   .poetry-filter-selects .poetry-select { border-radius: 22px; }
 }
 
+.poetry-search svg {
+  display: block; position: absolute; left: 11px; top: 50%;
+  transform: translateY(-50%); color: #705f4c; pointer-events: none;
+}
+.poetry-filter-selects .poetry-select {
+  border-radius: 999px;
+  --select-padding: 12px;
+  min-width: 0;
+  font-size: var(--control-text);
+}
+.filter-label {
+  background: var(--poetry-surface);
+  display: flex;
+  align-items: center;
+  padding: 0 calc(var(--select-padding) + 13px) 0 var(--select-padding);
+  height: var(--search-height);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  overflow: hidden;
+  border: 1px solid var(--poetry-control-line);
+  border-radius: inherit;
+}
+.poetry-filter-selects select {
+  color: #281810;
+  position: absolute; inset: 0; width: 100%; height: 100%; min-block-size: 0; opacity: 0;
+  cursor: pointer; font-size: 16px;
+}
+.poetry-filter-selects label:has(option:checked:not([value=""])) { color: white; }
+.poetry-filter-selects label:has(option:checked:not([value=""])) .filter-label {
+  background: #79543c;
+  border-color: #79543c;
+}
+.result-summary { display: flex; align-items: center; }
+.result-count-slot { display: contents; }
+/* Reserve the sort controls' height even when no poems match. */
+.poetry-results-heading:has(#poem-sort-control[hidden])::after {
+  content: "";
+  height: 38px;
+}
+
+.result-summary:has(#reset-results:not([hidden])) {
+  position: relative;
+  padding-left: 11px;
+  border-radius: 999px;
+  background: rgb(84 46 25 / 14%);
+}
+.result-summary:has(#reset-results:not([hidden])) #poem-count { color: #514035; }
+#poem-count { font-size: var(--control-text); color: #705f4c; }
+#poem-count, .sort-label { line-height: 1.45; }
+#poem-sort-control select { align-items: center; width: 84px; }
+#reset-results {
+  display: grid; place-items: center; width: 32px; height: 32px;
+  border: 0; background: transparent; color: #514035; cursor: pointer;
+  border-radius: 50%;
+  font: 17px Arial, sans-serif; padding: 0;
+}
+#reset-results::after { content: ""; position: absolute; inset: 0; border-radius: 999px; }
+
 @media (max-width: 750px) {
+  .poetry-filter-selects .poetry-select { --select-padding: clamp(6px, 2.5vw, 12px); }
   .poetry-library { --control-text: clamp(12px, 3.8vw, 16px); }
   .poetry-filters {
     display: grid;
@@ -183,10 +253,6 @@
     margin-bottom: 0;
   }
   .poetry-search { grid-area: 1 / 1; position: relative; min-width: 0; }
-  .poetry-search svg {
-    display: block; position: absolute; left: 11px; top: 50%;
-    transform: translateY(-50%); color: #705f4c; pointer-events: none;
-  }
   .poetry-search #poem-search {
     display: block; box-sizing: border-box; height: var(--search-height);
     padding: 0 6px 0 34px; font-size: 16px;
@@ -220,72 +286,22 @@
     content: "";
     position: absolute;
     top: -10px;
+    /* noinspection CssNonIntegerLengthInPixels */
     right: calc(var(--search-height) / 2 - 0.5px);
     width: 1px;
     height: 10px;
     background: var(--poetry-accent);
   }
-  .poetry-filter-selects .poetry-select {
-    border-radius: 999px;
-    --select-padding: clamp(6px, 2.5vw, 12px);
-    min-width: 0;
-    font-size: var(--control-text);
-  }
-  .filter-label {
-    background: var(--poetry-surface);
-    display: flex;
-    align-items: center;
-    padding: 0 calc(var(--select-padding) + 13px) 0 var(--select-padding);
-    height: var(--search-height);
-    line-height: 1.1;
-    overflow-wrap: anywhere;
-    overflow: hidden;
-    border: 1px solid var(--poetry-control-line);
-    border-radius: inherit;
-  }
-  .poetry-filter-selects select {
-    color: #281810;
-    position: absolute; inset: 0; width: 100%; height: 100%; min-block-size: 0; opacity: 0;
-    cursor: pointer; font-size: 16px;
-  }
-  .poetry-filter-selects label:has(option:checked:not([value=""])) { color: white; }
-  .poetry-filter-selects label:has(option:checked:not([value=""])) .filter-label {
-    background: #79543c;
-    border-color: #79543c;
-  }
-  #clear-poem-filters { display: none; }
   .poetry-results-heading {
-    align-items: center;
+    grid-column: 1 / -1;
+    grid-row: auto;
+    justify-content: space-between;
     padding: 10px 0 7px;
     gap: 4px;
-    border-bottom: 1px solid var(--poetry-control-line);
+    margin-top: -11px;
     margin-bottom: 7px;
   }
   .poetry-search input::placeholder { font-size: var(--control-text); }
-  .result-summary { display: flex; align-items: center; }
-  /* Reserve the sort controls' height even when no poems match. */
-  .poetry-results-heading:has(#poem-sort-control[hidden])::after {
-    content: "";
-    height: 38px;
-  }
-  .result-summary:has(#reset-results[hidden]) { padding-left: 5px; }
-  .result-summary:has(#reset-results:not([hidden])) {
-    position: relative;
-    padding-left: 11px;
-    border-radius: 999px;
-    background: rgb(84 46 25 / 14%);
-  }
-  .result-summary:has(#reset-results:not([hidden])) #poem-count { color: #514035; }
-  #poem-count { font-size: var(--control-text); color: #705f4c; }
-  #poem-count, .sort-label { line-height: 1.45; }
-  #poem-sort-control select { align-items: center; width: 72px; }
-  #reset-results {
-    display: grid; place-items: center; width: 32px; height: 32px;
-    border: 0; background: transparent; color: #514035; cursor: pointer;
-    border-radius: 50%;
-    font: 17px Arial, sans-serif; padding: 0;
-  }
-  #reset-results::after { content: ""; position: absolute; inset: 0; border-radius: 999px; }
   #flip-poem-sort { -webkit-tap-highlight-color: transparent; }
   #flip-poem-sort:active,
   #flip-poem-sort:focus-visible { outline: none; background: #bea98f; }
@@ -304,6 +320,7 @@
   .poetry-filter-selects .poetry-select { --select-padding: 5px; }
   .poetry-search #poem-search { padding-inline: 28px 3px; }
   .poetry-search svg { width: 15px; left: 8px; }
+  /* noinspection CssNonIntegerLengthInPixels */
   .poetry-library { --control-text: 11.5px; }
 
 }
@@ -314,8 +331,33 @@
 #poem-read-more:hover { background: #412110; }
 
 @media (min-width: 751px) {
+  .poetry-library { --control-text: 16px; --search-height: 40px; }
+  .poetry-filter-selects .poetry-select { width: 132px; flex-shrink: 0; }
+  .poetry-filter-selects .filter-label { white-space: nowrap; overflow-wrap: normal; }
+  .poetry-search input { height: var(--search-height); }
   .poetry-library.shell { width: min(1392px, calc(100% - 48px)); }
-  .poetry-search { max-inline-size: 340px; }
+  .poetry-filters {
+    justify-content: flex-start;
+    border-bottom: 1px solid var(--poetry-control-line);
+    padding-bottom: 12px;
+    margin-bottom: 16px;
+  }
+  .poetry-results-heading {
+    flex: 1 0 364px;
+    min-width: 364px;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    min-height: 40px;
+  }
+  .result-count-slot { display: flex; align-items: center; flex: 0 0 148px; width: 148px; }
+  #poem-count { white-space: nowrap; }
+  .result-summary:has(#reset-results[hidden]) { padding-left: 11px; }
+  .poetry-search { max-inline-size: 380px; min-width: 180px; }
+  #poem-sort-control select { width: 96px; }
   .poetry-layout { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
   .poem-title { font-size: clamp(18px, 2vw, 29px); }
   .poem-row[aria-expanded=true]::after { inset-inline-start: 100%; top: 50%; width: calc(var(--poem-column-gap) + 2px); height: 0; border-top: 1px solid var(--poetry-accent); }

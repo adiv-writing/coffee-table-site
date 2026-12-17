@@ -13,16 +13,21 @@
   <meta name="description" content="{{description}}">
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
   <link rel="canonical" href="{{canonical}}">
-  <link rel="stylesheet" href="styles.css?v=2">
-  <link rel="stylesheet" href="{{style}}.css?v=4">
-  <script src="site-header.js" defer></script>
-  <script src="page-load.js?v=4" defer></script>
+{{loaderStyle}}
+  <noscript>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="{{style}}.css?v={{version}}">
+  </noscript>
   <template id="page-assets">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="{{style}}.css?v={{version}}">
+    <script src="site-header.js"></script>
     <script src="library-context.js"></script>
-    <script src="{{style}}.js?v=4" data-entry></script>
+    <script src="{{style}}.js?v={{version}}" data-entry></script>
   </template>
 </head>
 <body{{bodyClass}}>
+{{loaderBoot}}
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">

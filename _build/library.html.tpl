@@ -2,6 +2,7 @@
     <h1>Welcome to the Library</h1>
     <p class="poetry-intro">Published poems can be read here.</p>
     <div class="poetry-filters" hidden>
+      <label class="poetry-search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="m13 13 6 6"/></svg><span class="visually-hidden">Search poems by title or magazine</span><input id="poem-search" type="search" placeholder="Search poems by title or magazine"></label>
       <button id="toggle-filters" aria-label="Filters" type="button" aria-expanded="false" aria-controls="filter-options">
         <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
           <path d="M1 3h18M1 10h18M1 17h18M6 0v6m8 1v6m-8 1v6"/>
@@ -18,14 +19,12 @@
           <select id="publication-year"><option value="">All Years</option></select>
         </label>
       </div>
-      <label class="poetry-search"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="m13 13 6 6"/></svg><span class="visually-hidden">Search poems by title or magazine</span><input id="poem-search" type="search" placeholder="Search poems by title or magazine"></label>
-      <button id="clear-poem-filters" type="button">Clear filters</button>
-    </div>
-    <div class="poetry-layout">
       <div class="poetry-results-heading">
+        <div class="result-count-slot">
         <div class="result-summary">
           <p id="poem-count" role="status">{{count}}</p>
-          <button id="reset-results" type="button" aria-label="Clear search and filters" hidden>×</button>
+          <button id="reset-results" type="button" aria-label="Clear search and filters" title="Clear filters" hidden>×</button>
+        </div>
         </div>
         <div id="poem-sort-control" hidden>
           <label><span class="sort-label">Sort by</span>
@@ -36,6 +35,8 @@
           </button>
         </div>
       </div>
+    </div>
+    <div class="poetry-layout">
       <section id="poem-results" aria-label="Poem results">
         <ul id="poem-list">
 {{rows}}

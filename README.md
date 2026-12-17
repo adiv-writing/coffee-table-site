@@ -4,6 +4,8 @@ A simple static site for `coffeetablepoetry.com`. No Node backend, database, or 
 
 ## Preview locally
 
+Run the [website tests](tests/README.md) with `node tests/helpers/run.mjs`.
+
 Open `index.html` in a browser, or in this folder run `python3 -m http.server 8000` and visit http://localhost:8000.
 
 ## Editing the poetry library
