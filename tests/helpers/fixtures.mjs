@@ -45,6 +45,12 @@ const generator = read('_build/build.mjs').replace(/^import .*$/gm, '');
 const build = () => runInNewContext(generator, { fs: files, runInNewContext });
 build();
 const original = output('poetry.html');
+// Link previews use the opaque artwork, separate from the transparent homepage illustration.
+const shareImage = 'https://coffeetablepoetry.com/assets/coffee-table-share.png';
+assert.ok(fs.existsSync('assets/coffee-table-share.png'));
+for (const tag of ['property="og:image"', 'name="twitter:image"']) {
+  assert.ok(output('index.html').includes(tag + ' content="' + shareImage + '"'), 'Wrong preview image for ' + tag);
+}
 assert.equal(original.match(/data-detail=/g).length, 5);
 assert.match(output('poem.html'), /Line one &amp; two\n\n&lt;last line&gt;/);
 assert.match(output('poem.html'), /Test notes/);
