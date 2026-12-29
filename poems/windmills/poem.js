@@ -5,7 +5,7 @@ registerPoem({
   publicationDate: "2027-02",
   magazine: "Ultramarine Literary Review",
   status: "Upcoming",
-  tags: ["Hope", "Nature", "Family"],
+  tags: ["Nature", "Family"],
   authorNote: "",
   poem: [],
   overview: [],

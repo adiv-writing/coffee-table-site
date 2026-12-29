@@ -63,7 +63,8 @@ function build(fs, runInNewContext) {
   function row(p) {
     const tag = p.published ? 'a' : 'div';
     const href = p.published ? ` href="${p.url}"` : '';
-    const detail = escape(JSON.stringify({tags: p.tags, authorNote: p.authorNote, dateLabel: p.dateLabel}));
+    const tags = p.tags.toSorted((a, b) => a.localeCompare(b, 'en'));
+    const detail = escape(JSON.stringify({tags, authorNote: p.authorNote, dateLabel: p.dateLabel}));
     return `          <li data-detail="${detail}">
             <${tag} class="poem-row"${href}>
               <span class="poem-title">${escape(p.title)}</span>
