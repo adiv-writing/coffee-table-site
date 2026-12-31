@@ -1,5 +1,7 @@
 (() => {
-  const [name, indexText] = location.hash.slice(1).split('~');
+  // Reading navigation tests must exercise the same fragment-free URLs as readers.
+  const [name, indexText] = location.hash ? location.hash.slice(1).split('~')
+    : [location.pathname.split('/')[2], window.frameElement.dataset.step];
   const definition = Reflect.get(window, 'browserTests').find(test => test.name === name);
   const index = Number(indexText || 0);
   const step = definition.steps[index];

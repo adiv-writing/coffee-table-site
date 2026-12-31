@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
+  <script>
+    // Set this before the browser restores a previous visit or loads the page assets.
+    if (!location.hash || location.hash === '#top') {
+      history.scrollRestoration = 'manual';
+      document.documentElement.style.scrollBehavior = 'auto';
+    }
+  </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TMTL2DRT"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -37,14 +44,14 @@
   </style>
   <noscript>
     <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="stylesheet" href="reading.css?v=9">
+    <link rel="stylesheet" href="reading.css?v=15">
   </noscript>
   <template id="page-assets">
     <link rel="stylesheet" href="styles.css?v=2">
-    <link rel="stylesheet" href="reading.css?v=9">
+    <link rel="stylesheet" href="reading.css?v=15">
     <script src="site-header.js"></script>
     <script src="library-context.js"></script>
-    <script src="reading.js?v=9" data-entry></script>
+    <script src="reading.js?v=15" data-entry></script>
   </template>
 </head>
 <body>
@@ -62,7 +69,7 @@
         clearTimeout(timer);
         if (window.retryResource) return;
         const script = document.createElement('script');
-        script.src = 'page-load.js?v=3' + (attempt ? '&retry=' + Date.now() : '');
+        script.src = 'page-load.js?v=15' + (attempt ? '&retry=' + Date.now() : '');
         timer = setTimeout(boot, 20000);
         script.onload = () => {
           clearTimeout(timer);
@@ -96,7 +103,7 @@
       </nav>
     </div>
   </header>
-  <script type="application/json" id="reading-catalog" data-current="poem.html?poem=fallen-angels">[{"url":"poem.html?poem=fallen-angels","title":"Fallen Angels","magazine":"Autumn Sky Poetry DAILY","tags":["Romance","Nature"],"publicationDate":"2026-12-02","status":"Published"}]</script>
+  <script type="application/json" id="reading-catalog" data-current="poem.html?poem=fallen-angels">[{"url":"poem-random-rankings-pt-1.html","title":"Random Rankings Pt. 1","magazine":"Plum & Clove Journal","tags":["Quirky","Micro"],"publicationDate":"2026-12-30","status":"Published"},{"url":"poem.html?poem=fallen-angels","title":"Fallen Angels","magazine":"Autumn Sky Poetry DAILY","tags":["Romance","Nature"],"publicationDate":"2026-12-02","status":"Published"}]</script>
   <main id="main" class="shell reading-page">
     <article id="reading-entry">
       <header class="reading-heading">
@@ -187,8 +194,8 @@ for the same.</p>
       </section>
       <a class="reading-subscribe" href="index.html#subscribe">Subscribe to Coffee Table Monthly <span aria-hidden="true">→</span></a>
       <nav class="reading-pagination" aria-label="Poems by publication date">
-        <a id="previous-poem" aria-label="Previous poem" role="link" aria-disabled="true">‹</a>
-        <span id="poem-position">1/1</span>
+        <a id="previous-poem" aria-label="Previous poem" href="poem-random-rankings-pt-1.html">‹</a>
+        <span id="poem-position">2/2</span>
         <a id="next-poem" aria-label="Next poem" role="link" aria-disabled="true">›</a>
       </nav>
     </article>

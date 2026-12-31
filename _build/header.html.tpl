@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en"{{documentClass}}>
 <head>
+  <script>
+    // Set this before the browser restores a previous visit or loads the page assets.
+    if (!location.hash || location.hash === '#top') {
+      history.scrollRestoration = 'manual';
+      document.documentElement.style.scrollBehavior = 'auto';
+    }
+  </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TMTL2DRT"></script>
   <script>
     window.dataLayer = window.dataLayer || [];

@@ -27,6 +27,12 @@ feedback spacing and field retention without sending email or changing your
 clipboard. Separate tests open the pending and confirmed subscription URLs.
 The featured poem journeys also check the subscription link and its alignment.
 
+The desktop and mobile reading-scroll tests alternate between two poems eight
+times. They use a short viewport so every click starts at the bottom. The test
+stores its step on the iframe instead of adding a URL fragment, which would
+change browser scroll behavior. It checks for movement during loading and for
+2.2 seconds after the poem appears, then verifies that pagination is reachable.
+
 ## Test files
 
 Each *.test.mjs file in tests/ is an executable test. Open one to see its

@@ -47,9 +47,9 @@ function build(fs, runInNewContext) {
   function page(template, values) {
     const isLibrary = template === library;
     const fields = {
-      version: isLibrary ? 11 : 9,
+      version: isLibrary ? 11 : 15,
       loaderStyle: loaderPart('style'),
-      loaderBoot: loaderPart('boot').replace('page-load.js?v=2', 'page-load.js?v=7'),
+      loaderBoot: loaderPart('boot').replace(/page-load\.js\?v=\d+/, 'page-load.js?v=15'),
       documentClass: isLibrary ? ' class="poetry-document"' : '',
       bodyClass: isLibrary ? ' class="poetry-page"' : '',
       current: isLibrary ? ' aria-current="page"' : '',

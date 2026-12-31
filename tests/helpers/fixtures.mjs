@@ -15,7 +15,7 @@ const check = file => {
 const sources = new Map();
 function poem(slug, title, date, theme = 'Romance', status = 'Published') {
   const data = {
-    title, publicationDate: date, magazine: 'Test Quarterly', tags: [theme], status,
+    title, publicationDate: date, magazine: 'Test Quarterly', tags: [theme].flat(), status,
     authorNote: '', poem: ['Line one & two', '', '<last line>'], overview: ['Test notes'],
     images: slug === 'fallen-angels' ? [{ src: 'images/missing.jpg', alt: 'Unavailable draft' }] : []
   };
@@ -25,7 +25,7 @@ poem('aster', 'Aster', '2026-11-01');
 poem('fallen-angels', 'Fallen Angels', '2026-12-02');
 poem('zephyr', 'Zephyr', '2026-12-05');
 poem('extra', 'Other', '2026-12-03', 'Nature');
-poem('later', 'Later', '2027-01', 'Quirky', 'Upcoming');
+poem('later', 'Later', '2027-01', ['Quirky', 'Micro', 'Historical'], 'Upcoming');
 
 // Give the real generator a private filesystem for its inputs and outputs.
 const files = {
@@ -52,6 +52,7 @@ for (const tag of ['property="og:image"', 'name="twitter:image"']) {
   assert.ok(output('index.html').includes(tag + ' content="' + shareImage + '"'), 'Wrong preview image for ' + tag);
 }
 assert.equal(original.match(/data-detail=/g).length, 5);
+assert.match(original.replaceAll('&quot;', '"'), /"tags":\["Historical","Micro","Quirky"\]/);
 assert.match(output('poem.html'), /Line one &amp; two\n\n&lt;last line&gt;/);
 assert.match(output('poem.html'), /Test notes/);
 assert.match(output('sitemap.xml'), /poem.html\?poem=fallen-angels/);
@@ -83,8 +84,9 @@ for (const file of fs.readdirSync(dir).filter(name => name.endsWith('.html'))) {
   write(file, html);
 }
 const frames = [];
-for (const {name, width, start = 'poetry.html'} of journeys) {
-  frames.push('<iframe style="position:fixed;top:0;left:0" width="' + width + '" height="1100" src="/case/' + name + '/' + start + '#' + name + '~0"></iframe>');
+for (const {name, width, height = 1100, start = 'poetry.html', hashless} of journeys) {
+  const fragment = hashless ? '' : '#' + name + '~0';
+  frames.push('<iframe style="position:fixed;top:0;left:0" width="' + width + '" height="' + height + '" src="/case/' + name + '/' + start + fragment + '"></iframe>');
 }
 write('suite.html', '<body><script>onmessage=e=>document.body.append(Object.assign(document.createElement("pre"),{textContent:e.data}))</script>' + frames.join(''));
 export default dir;

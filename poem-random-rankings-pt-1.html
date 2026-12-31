@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script>
+    // Set this before the browser restores a previous visit or loads the page assets.
+    if (!location.hash || location.hash === '#top') {
+      history.scrollRestoration = 'manual';
+      document.documentElement.style.scrollBehavior = 'auto';
+    }
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TMTL2DRT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Random Rankings Pt. 1 | Poems By Coffee Table</title>
+  <meta name="description" content="Read Random Rankings Pt. 1, a poem by Coffee Table published in Plum &amp; Clove Journal. I honestly have no idea what I was thinking when I wrote this.">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+  <link rel="canonical" href="https://coffeetablepoetry.com/poem-random-rankings-pt-1.html">
+  <style>
+    /* noinspection CssUnusedSymbol */
+    html.js-loading { background: #d1c1a9; }
+    .js-loading body { visibility: hidden; }
+    #page-loader { display: none; }
+    .js-loading #page-loader {
+      display: grid; visibility: visible; position: fixed; inset: 0; z-index: 100;
+      place-content: center; justify-items: center; background: #d1c1a9; color: #542e19;
+      font: 16px Georgia, serif; text-align: center;
+    }
+    #page-loader::before {
+      content: ""; width: 26px; height: 26px; border: 3px solid #542e1933;
+      border-top-color: currentColor; border-radius: 50%;
+      animation: spin .9s linear infinite, appear .15s .25s backwards;
+    }
+    #page-loader button { padding: 8px 18px; font: inherit; color: inherit; background: transparent; border: 1px solid; border-radius: 8px; cursor: pointer; }
+    @keyframes spin { to { transform: rotate(1turn); } }
+    @keyframes appear { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      #page-loader::before { content: "Loading…"; animation: none; border: 0; width: auto; }
+    }
+  </style>
+  <noscript>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="reading.css?v=15">
+  </noscript>
+  <template id="page-assets">
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="reading.css?v=15">
+    <script src="site-header.js"></script>
+    <script src="library-context.js"></script>
+    <script src="reading.js?v=15" data-entry></script>
+  </template>
+</head>
+<body>
+  <div id="page-loader" aria-label="Loading">
+    <div hidden><p role="status">Still loading…</p><button type="button">Retry</button></div>
+  </div>
+  <script>
+    // The loader must be able to recover even when its own script fails.
+    (() => {
+      document.documentElement.classList.add('js-loading');
+      const loader = document.getElementById('page-loader');
+      loader.messageTimer = setTimeout(() => { loader.firstElementChild.hidden = false; }, 10000);
+      let timer, attempt = 0;
+      function boot() {
+        clearTimeout(timer);
+        if (window.retryResource) return;
+        const script = document.createElement('script');
+        script.src = 'page-load.js?v=15' + (attempt ? '&retry=' + Date.now() : '');
+        timer = setTimeout(boot, 20000);
+        script.onload = () => {
+          clearTimeout(timer);
+          window.removeEventListener('online', boot);
+        };
+        script.onerror = () => {
+          if (window.retryResource) return;
+          clearTimeout(timer);
+          script.remove();
+          timer = setTimeout(boot, Math.min(15000, 1000 * 2 ** attempt++));
+        };
+        document.head.append(script);
+      }
+      loader.querySelector('button').onclick = boot;
+      window.addEventListener('online', boot);
+      boot();
+    })();
+  </script>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="index.html" aria-label="Coffee Table home">coffee<span class="mark-dot">&#183;</span>table</a>
+      <button class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-controls="site-nav" aria-expanded="false"><span aria-hidden="true"></span></button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="poetry.html">Poetry</a>
+        <a href="poem.html?poem=fallen-angels" data-featured>Featured</a>
+        <a href="index.html#subscribe">Subscribe</a>
+        <a href="index.html#contact">Contact</a>
+        <a class="mobile-nav-only" href="index.html#about">About</a>
+      </nav>
+    </div>
+  </header>
+  <script type="application/json" id="reading-catalog" data-current="poem-random-rankings-pt-1.html">[{"url":"poem-random-rankings-pt-1.html","title":"Random Rankings Pt. 1","magazine":"Plum & Clove Journal","tags":["Quirky","Micro"],"publicationDate":"2026-12-30","status":"Published"},{"url":"poem.html?poem=fallen-angels","title":"Fallen Angels","magazine":"Autumn Sky Poetry DAILY","tags":["Romance","Nature"],"publicationDate":"2026-12-02","status":"Published"}]</script>
+  <main id="main" class="shell reading-page">
+    <article id="reading-entry">
+      <header class="reading-heading">
+        <a class="reading-back" href="poetry.html" aria-label="Back to the poetry library">
+          <span aria-hidden="true">←</span><span class="reading-back-tooltip" aria-hidden="true">Back to Library</span>
+        </a>
+        <h1 id="reading-title">Random Rankings Pt. 1</h1>
+        <div class="reading-publication">
+          <span class="reading-publication-item"><span>Coffee Table</span><span aria-hidden="true">|</span><time id="reading-date" datetime="2026-12-30">December 30, 2026</time></span>
+          <span class="reading-publication-item">
+            <span class="reading-magazine-divider" aria-hidden="true">|</span>
+            <span id="reading-original-item">
+              <a id="reading-original" class="reading-original" href="https://plumandclovejournal.substack.com/p/rolling-feature-december?open=false#%C2%A7random-rankings-pt-1" target="_blank" rel="noopener" aria-describedby="reading-original-tooltip">
+                <cite id="reading-original-magazine">Plum &amp; Clove Journal</cite><span aria-hidden="true">→</span>
+              </a>
+              <span id="reading-original-tooltip" role="tooltip">Read original publication</span>
+            </span>
+          </span>
+        </div>
+      </header>
+      <div id="reading-content" class="reading-content">
+        <p id="reading-text">Golden goods more useful than gold
+should our fiscal system collapse
+after extended resource mismanagement
+and a French-inspired revolution:
+
+1) Banana bread. Rich source of vitamins E and C (Emotional Comfort)
+2) Hay. Powers old-school modes of transportation; gamble for 1 and 3 with said transportation
+3) Piss. Fertilizes and, more importantly, marks territory</p>
+      </div>
+      <section id="reading-behind-scenes" class="reading-behind-scenes" aria-labelledby="reading-behind-title">
+        <h2 id="reading-behind-title">Inside the Ink</h2>
+        <div class="reading-behind-grid">
+          <div id="reading-gallery">
+            <div id="ink-loader" hidden>
+              <span role="status" aria-label="Loading photographs"></span>
+              <button id="ink-retry" type="button" hidden>Retry</button>
+            </div>
+            <figure>
+              <div class="reading-photo-frame">
+                <img id="reading-photo" loading="lazy" src="poems/random-rankings-pt-1/images/1.jpg" alt="Handwritten draft of Random Rankings Pt. 1 with revisions on lined notebook paper" data-caption="">
+                <button id="reading-prev" type="button" aria-label="Previous image" disabled>←</button>
+                <button id="reading-next" type="button" aria-label="Next image" disabled>→</button>
+              </div>
+              <div id="reading-dots" role="group" aria-label="Choose a photograph" hidden></div>
+              <figcaption id="reading-caption" hidden></figcaption>
+            </figure>
+          </div>
+          <div id="reading-context">
+            <div id="reading-overview"><p>I think I was really just in a banana bread craving mood when I wrote this. I have nothing else to add.</p>
+<p>Yes, there is a part 2, and I hope it gets picked up somewhere. Fingers crossed.</p></div>
+          </div>
+        </div>
+      </section>
+      <a class="reading-subscribe" href="index.html#subscribe">Subscribe to Coffee Table Monthly <span aria-hidden="true">→</span></a>
+      <nav class="reading-pagination" aria-label="Poems by publication date">
+        <a id="previous-poem" aria-label="Previous poem" role="link" aria-disabled="true">‹</a>
+        <span id="poem-position">1/2</span>
+        <a id="next-poem" aria-label="Next poem" href="poem.html?poem=fallen-angels">›</a>
+      </nav>
+    </article>
+  </main>
+</body>
+</html>
+<!-- Generated by _build/build.mjs -->

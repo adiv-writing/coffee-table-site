@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en" class="poetry-document">
 <head>
+  <script>
+    // Set this before the browser restores a previous visit or loads the page assets.
+    if (!location.hash || location.hash === '#top') {
+      history.scrollRestoration = 'manual';
+      document.documentElement.style.scrollBehavior = 'auto';
+    }
+  </script>
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TMTL2DRT"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -62,7 +69,7 @@
         clearTimeout(timer);
         if (window.retryResource) return;
         const script = document.createElement('script');
-        script.src = 'page-load.js?v=3' + (attempt ? '&retry=' + Date.now() : '');
+        script.src = 'page-load.js?v=15' + (attempt ? '&retry=' + Date.now() : '');
         timer = setTimeout(boot, 20000);
         script.onload = () => {
           clearTimeout(timer);
@@ -141,6 +148,16 @@
     <div class="poetry-layout">
       <section id="poem-results" aria-label="Poem results">
         <ul id="poem-list">
+          <li data-detail="{&quot;tags&quot;:[&quot;Micro&quot;,&quot;Quirky&quot;],&quot;authorNote&quot;:&quot;I honestly have no idea what I was thinking when I wrote this.&quot;,&quot;dateLabel&quot;:&quot;December 30, 2026&quot;}">
+            <a class="poem-row" href="poem-random-rankings-pt-1.html">
+              <span class="poem-title">Random Rankings Pt. 1</span>
+              <span class="poem-row-meta"><cite>Plum &amp; Clove Journal</cite><time datetime="2026-12-30">Dec 2026</time></span>
+              <span class="poem-row-end">
+                <span class="poem-status">Published</span>
+                <span class="poem-row-chevron" aria-hidden="true"></span>
+              </span>
+            </a>
+          </li>
           <li data-detail="{&quot;tags&quot;:[&quot;Nature&quot;,&quot;Romance&quot;],&quot;authorNote&quot;:&quot;Basically me nerding out over astronomy&quot;,&quot;dateLabel&quot;:&quot;December 2, 2026&quot;}">
             <a class="poem-row" href="poem.html?poem=fallen-angels">
               <span class="poem-title">Fallen Angels</span>
@@ -195,16 +212,6 @@
             <div class="poem-row">
               <span class="poem-title">Windmills</span>
               <span class="poem-row-meta"><cite>Ultramarine Literary Review</cite><time datetime="2027-02">Feb 2027</time></span>
-              <span class="poem-row-end">
-                <span class="poem-status upcoming">Upcoming</span>
-                <span class="poem-row-chevron" aria-hidden="true"></span>
-              </span>
-            </div>
-          </li>
-          <li data-detail="{&quot;tags&quot;:[&quot;Micro&quot;,&quot;Quirky&quot;],&quot;authorNote&quot;:&quot;&quot;,&quot;dateLabel&quot;:&quot;December 2026&quot;}">
-            <div class="poem-row">
-              <span class="poem-title">Random Rankings Pt. 1</span>
-              <span class="poem-row-meta"><cite>Plum &amp; Clove Journal</cite><time datetime="2026-12">Dec 2026</time></span>
               <span class="poem-row-end">
                 <span class="poem-status upcoming">Upcoming</span>
                 <span class="poem-row-chevron" aria-hidden="true"></span>
